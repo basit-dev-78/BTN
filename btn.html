@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Push Button</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      background-color: #e2e2e2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    .push-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: min(280px, 80vw);
+      aspect-ratio: 340 / 202;
+      border-radius: 16px;
+      background-color: transparent;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0);
+      transition:
+        background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hover: orange rim appears as button lowers flush */
+    .push-wrap:hover {
+      background-color: #ff6b00;
+      box-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.18),
+        inset 2px 3px 6px rgba(160, 55, 0, 0.45);
+    }
+
+    /* Active / Pressed: deeper orange housing well */
+    .push-wrap:has(.push-btn.is-pressed),
+    .push-wrap:has(.push-btn:active) {
+      background-color: #e65c00;
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.22),
+        inset 4px 6px 12px rgba(130, 42, 0, 0.6);
+      transition-duration: 220ms;
+    }
+
+    .push-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+
+      /* Matte domed surface */
+      background:
+        radial-gradient(115% 95% at 32% 24%,
+          rgba(255, 255, 255, 0.72) 0%,
+          rgba(242, 242, 242, 0.35) 38%,
+          rgba(218, 218, 218, 0.2) 72%,
+          rgba(175, 175, 175, 0.35) 100%),
+        linear-gradient(162deg,
+          #efefef 0%,
+          #e8e8e8 48%,
+          #dadada 80%,
+          #c9c9c9 100%);
+
+      /* Multi-layered 3D bevel + contact & cast shadows */
+      box-shadow:
+        /* Inner top-left bright rim & soft dome highlight */
+        inset 2px 3px 3px rgba(255, 255, 255, 0.96),
+        inset 6px 8px 16px rgba(255, 255, 255, 0.7),
+        /* Inner bottom-right pillowed curvature shadow */
+        inset -4px -8px 14px rgba(0, 0, 0, 0.16),
+        inset -1px -2px 3px rgba(0, 0, 0, 0.3),
+        /* Crisp dark contact edge under bottom-right rim */
+        2px 3px 3px -1px rgba(0, 0, 0, 0.58),
+        /* Medium & soft cast drop shadows */
+        4px 10px 14px -2px rgba(0, 0, 0, 0.24),
+        6px 20px 28px -4px rgba(0, 0, 0, 0.22);
+
+      color: #2c2c2c;
+      font-family: inherit;
+      font-size: clamp(1.85rem, 8vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+
+      transition:
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.7s ease;
+    }
+
+    /* Subtle top-left specular sheen along the curved rim */
+    .push-btn::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(160deg,
+          rgba(255, 255, 255, 0.45) 0%,
+          rgba(255, 255, 255, 0) 36%,
+          rgba(0, 0, 0, 0) 72%,
+          rgba(0, 0, 0, 0.08) 100%);
+      transition: opacity 0.7s ease;
+    }
+
+    /* Hover state: semi-recessed flush inside thin dark rim */
+    .push-wrap:hover .push-btn {
+      transform: translate(0.5px, 1px) scale(0.982, 0.972);
+      background:
+        radial-gradient(90% 82% at 50% 50%,
+          #d7d7d7 0%,
+          #dadada 62%,
+          #e1e1e1 78%,
+          #c2c2c2 92%,
+          #9a9a9a 100%);
+      box-shadow:
+        inset 3px 5px 12px rgba(0, 0, 0, 0.24),
+        inset -2px -4px 10px rgba(0, 0, 0, 0.18),
+        inset 0 0 6px rgba(0, 0, 0, 0.1),
+        0 0 4px 1px rgba(180, 70, 0, 0.35);
+      text-shadow: none;
+    }
+
+    .push-wrap:hover .push-btn::before {
+      opacity: 0;
+    }
+
+    .push-btn:focus-visible {
+      box-shadow:
+        inset 2px 3px 3px rgba(255, 255, 255, 0.96),
+        inset 6px 8px 16px rgba(255, 255, 255, 0.7),
+        inset -4px -8px 14px rgba(0, 0, 0, 0.16),
+        inset -1px -2px 3px rgba(0, 0, 0, 0.3),
+        2px 3px 3px -1px rgba(0, 0, 0, 0.58),
+        4px 10px 14px -2px rgba(0, 0, 0, 0.24),
+        6px 20px 28px -4px rgba(0, 0, 0, 0.22),
+        0 0 0 4px rgba(44, 44, 44, 0.2);
+    }
+
+    /* Active / Click state: pushed deep into the dark well */
+    .push-wrap:hover .push-btn.is-pressed,
+    .push-wrap:hover .push-btn:active,
+    .push-btn.is-pressed,
+    .push-btn:active {
+      transform: translate(2.5px, 3.5px) scale(0.93, 0.9);
+      background:
+        radial-gradient(86% 78% at 50% 52%,
+          #d2d2d2 0%,
+          #d6d6d6 58%,
+          #e2e2e2 76%,
+          #bcbcbc 91%,
+          #888888 100%);
+      box-shadow:
+        inset 5px 9px 18px rgba(0, 0, 0, 0.34),
+        inset -3px -6px 14px rgba(0, 0, 0, 0.24),
+        inset 0 0 10px rgba(0, 0, 0, 0.18),
+        0 0 8px 2px rgba(150, 55, 0, 0.48);
+      text-shadow: none;
+      transition-duration: 220ms;
+    }
+
+    .push-btn.is-pressed::before,
+    .push-btn:active::before {
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="push-wrap">
+    <button type="button" class="push-btn" id="pushBtn" aria-label="Push">
+      Push
+    </button>
+  </div>
+
+  <script>
+    (() => {
+      const btn = document.getElementById("pushBtn");
+      let audioCtx = null;
+
+      // Synthesize a subtle, realistic tactile switch click via Web Audio API
+      function playClickSound(isDown) {
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(isDown ? 190 : 250, now);
+          osc.frequency.exponentialRampToValueAtTime(isDown ? 65 : 95, now + 0.03);
+
+          gain.gain.setValueAtTime(isDown ? 0.08 : 0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.035);
+        } catch (_) {
+          // Ignore audio errors if blocked by browser policy
+        }
+      }
+
+      function pressDown() {
+        if (!btn.classList.contains("is-pressed")) {
+          btn.classList.add("is-pressed");
+          playClickSound(true);
+        }
+      }
+
+      function releaseUp() {
+        if (btn.classList.contains("is-pressed")) {
+          btn.classList.remove("is-pressed");
+          playClickSound(false);
+        }
+      }
+
+      btn.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        btn.setPointerCapture(e.pointerId);
+        pressDown();
+      });
+
+      btn.addEventListener("pointerup", releaseUp);
+      btn.addEventListener("pointercancel", releaseUp);
+
+      btn.addEventListener("keydown", (e) => {
+        if ((e.code === "Space" || e.code === "Enter") && !e.repeat) {
+          pressDown();
+        }
+      });
+
+      btn.addEventListener("keyup", (e) => {
+        if (e.code === "Space" || e.code === "Enter") {
+          releaseUp();
+        }
+      });
+
+      btn.addEventListener("blur", releaseUp);
+    })();
+  </script>
+</body>
+
+</html>

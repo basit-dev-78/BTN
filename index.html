@@ -2,281 +2,1754 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Push Button</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay Kar | Cheque Management</title>
   <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
+    :root {
+      --purple: #6C5CE7;
+      --purple-dark: #5649C0;
+      --lav: #A29BFE;
+      --orange: #FF9F43;
+      --bg: #F5F6FA;
+      --ink: #24233A;
+      --muted: #74758A;
+      --line: #E7E7F0;
+      --white: #fff;
+      --green: #159B62;
+      --green-bg: #E8F7EF;
+      --red: #D94B55;
+      --red-bg: #FDEDEF;
+      --amber: #A86B08;
+      --amber-bg: #FFF4DD;
+      --blue: #3478C8;
+      --blue-bg: #EAF2FF;
+      --shadow: 0 8px 28px rgba(40, 35, 90, .07);
+      --radius: 17px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
       margin: 0;
-      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, "Noto Sans", sans-serif;
+      font-size: 15px
     }
 
-    html,
-    body {
-      height: 100%;
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
     }
 
-    body {
+    button {
+      cursor: pointer
+    }
+
+    .app {
+      min-height: 100vh;
+      display: flex
+    }
+
+    .sidebar {
+      width: 245px;
+      background: #fff;
+      border-right: 1px solid var(--line);
+      padding: 22px 14px;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 10px 24px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .logo {
+      width: 43px;
+      height: 43px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
       display: grid;
       place-items: center;
-      background-color: #e2e2e2;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        "Helvetica Neue", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      user-select: none;
+      color: #fff;
+      font-weight: 900;
+      font-size: 19px
     }
 
-    .push-wrap {
-      position: relative;
+    .brand strong {
+      font-size: 19px;
+      letter-spacing: .2px
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px
+    }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: #A0A0B0;
+      letter-spacing: 1.2px;
+      padding: 22px 12px 8px
+    }
+
+    .nav {
+      display: grid;
+      gap: 5px
+    }
+
+    .nav button {
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 12px;
+      color: #55566B;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: #F0EEFF;
+      color: var(--purple-dark)
+    }
+
+    .nav .ico {
+      width: 23px;
+      text-align: center;
+      font-size: 19px
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      background: #F7F6FF;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 12px;
+      color: #5F5A88;
+      line-height: 1.5
+    }
+
+    .main {
+      margin-left: 245px;
+      width: calc(100% - 245px);
+      padding: 24px 30px 50px;
+      max-width: 1600px
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px
+    }
+
+    .page-title h1 {
+      font-size: 26px;
+      margin: 0 0 5px
+    }
+
+    .page-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 9px;
+      align-items: center
+    }
+
+    .pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 9px 13px;
+      color: #626278;
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .user {
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #FFF0E1;
+      color: #A45B10;
+      font-weight: 800
+    }
+
+    .mobile-menu {
+      display: none;
+      border: 0;
+      background: #fff;
+      border-radius: 11px;
+      padding: 10px
+    }
+
+    .view {
+      display: none
+    }
+
+    .view.active {
+      display: block
+    }
+
+    .grid {
+      display: grid;
+      gap: 15px
+    }
+
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-bottom: 19px
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow)
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 13px
+    }
+
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 22px
+    }
+
+    .stat small {
+      color: var(--muted);
+      display: block;
+      font-weight: 700;
+      font-size: 12px
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 23px;
+      margin-top: 5px
+    }
+
+    .bg-purple {
+      background: #F0EEFF;
+      color: var(--purple)
+    }
+
+    .bg-green {
+      background: var(--green-bg);
+      color: var(--green)
+    }
+
+    .bg-amber {
+      background: var(--amber-bg);
+      color: var(--amber)
+    }
+
+    .bg-red {
+      background: var(--red-bg);
+      color: var(--red)
+    }
+
+    .bg-blue {
+      background: var(--blue-bg);
+      color: var(--blue)
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 12px
+    }
+
+    .section-head h2 {
+      font-size: 18px;
+      margin: 0
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: min(220px, 75vw);
-      aspect-ratio: 1 / 1;
-      border-radius: 18px;
-      width: min(280px, 70vw);
-      aspect-ratio: 340 / 202;
+      gap: 8px
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: #fff
+    }
+
+    .btn-primary:hover {
+      background: var(--purple-dark)
+    }
+
+    .btn-light {
+      background: #F0EEFF;
+      color: var(--purple-dark)
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: #55566B
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red)
+    }
+
+    .btn-sm {
+      padding: 8px 11px;
+      font-size: 12px;
+      border-radius: 9px
+    }
+
+    .quick-grid {
+      grid-template-columns: repeat(4, 1fr)
+    }
+
+    .quick {
+      border: 1px solid var(--line);
+      background: #fff;
       border-radius: 16px;
-      background-color: transparent;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0);
-      transition:
-        background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Hover: thin dark rim appears as button lowers flush */
-    .push-wrap:hover {
-      background-color: #2d2d2d;
-      box-shadow:
-        0 1px 4px rgba(0, 0, 0, 0.18),
-        inset 2px 3px 6px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Active / Pressed: deep dark housing well */
-    .push-wrap:has(.push-btn.is-pressed),
-    .push-wrap:has(.push-btn:active) {
-      background-color: #252525;
-      box-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.22),
-        inset 4px 6px 12px rgba(0, 0, 0, 0.85);
-      transition-duration: 220ms;
-    }
-
-    .push-btn {
-      position: relative;
-      display: inline-flex;
+      padding: 18px;
+      text-align: left;
+      display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 13px;
+      box-shadow: var(--shadow);
+      min-height: 82px
+    }
+
+    .quick:hover {
+      border-color: var(--lav);
+      transform: translateY(-1px)
+    }
+
+    .quick .qico {
+      width: 45px;
+      height: 45px;
+      border-radius: 13px;
+      background: #F0EEFF;
+      display: grid;
+      place-items: center;
+      font-size: 22px
+    }
+
+    .quick b {
+      display: block;
+      font-size: 14px
+    }
+
+    .quick small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden
+    }
+
+    .panel-head {
+      padding: 17px 19px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px
+    }
+
+    .panel-head h3 {
+      margin: 0;
+      font-size: 16px
+    }
+
+    .panel-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .filters {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      padding: 14px 17px
+    }
+
+    input,
+    select,
+    textarea {
       width: 100%;
-      height: 100%;
-      border: none;
-      border-radius: 18px;
-      border-radius: 16px;
-      cursor: pointer;
-      outline: none;
-      -webkit-tap-highlight-color: transparent;
-
-      /* Matte domed surface */
-      background:
-        radial-gradient(115% 95% at 32% 24%,
-          rgba(255, 255, 255, 0.72) 0%,
-          rgba(242, 242, 242, 0.35) 38%,
-          rgba(218, 218, 218, 0.2) 72%,
-          rgba(175, 175, 175, 0.35) 100%),
-        linear-gradient(162deg,
-          #efefef 0%,
-          #e8e8e8 48%,
-          #dadada 80%,
-          #c9c9c9 100%);
-
-      /* Multi-layered 3D bevel + contact & cast shadows */
-      box-shadow:
-        /* Inner top-left bright rim & soft dome highlight */
-        inset 2px 3px 3px rgba(255, 255, 255, 0.96),
-        inset 6px 8px 16px rgba(255, 255, 255, 0.7),
-        /* Inner bottom-right pillowed curvature shadow */
-        inset -4px -8px 14px rgba(0, 0, 0, 0.16),
-        inset -1px -2px 3px rgba(0, 0, 0, 0.3),
-        /* Crisp dark contact edge under bottom-right rim */
-        2px 3px 3px -1px rgba(0, 0, 0, 0.58),
-        /* Medium & soft cast drop shadows */
-        4px 10px 14px -2px rgba(0, 0, 0, 0.24),
-        6px 20px 28px -4px rgba(0, 0, 0, 0.22);
-
-      color: #2c2c2c;
-      font-family: inherit;
-      font-size: clamp(1.85rem, 8vw, 2.75rem);
-      font-weight: 500;
-      letter-spacing: -0.015em;
-      line-height: 1;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
-
-      transition:
-        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        background 0.7s ease;
+      border: 1px solid #DCDCE8;
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: #fff;
+      color: var(--ink);
+      outline: none
     }
 
-    /* Subtle top-left specular sheen along the curved rim */
-    .push-btn::before {
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px #6C5CE71A
+    }
+
+    .filters input {
+      max-width: 290px
+    }
+
+    .filters select {
+      max-width: 190px
+    }
+
+    .table-wrap {
+      overflow: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 760px
+    }
+
+    th {
+      text-align: left;
+      background: #FAFAFD;
+      color: #77778B;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      padding: 12px 16px
+    }
+
+    td {
+      padding: 14px 16px;
+      border-top: 1px solid #F0F0F5;
+      font-size: 13px;
+      white-space: nowrap
+    }
+
+    td strong {
+      font-size: 13px
+    }
+
+    td small {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 30px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 800
+    }
+
+    .s-green {
+      background: var(--green-bg);
+      color: var(--green)
+    }
+
+    .s-amber {
+      background: var(--amber-bg);
+      color: var(--amber)
+    }
+
+    .s-red {
+      background: var(--red-bg);
+      color: var(--red)
+    }
+
+    .s-blue {
+      background: var(--blue-bg);
+      color: var(--blue)
+    }
+
+    .s-purple {
+      background: #F0EEFF;
+      color: var(--purple-dark)
+    }
+
+    .s-gray {
+      background: #F0F0F4;
+      color: #666
+    }
+
+    .two-col {
+      grid-template-columns: 1.4fr 1fr
+    }
+
+    .activity {
+      display: grid;
+      gap: 15px;
+      padding: 17px 19px
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--purple);
+      margin-top: 5px;
+      flex: none
+    }
+
+    .activity-item b {
+      font-size: 13px
+    }
+
+    .activity-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px
+    }
+
+    .help-box {
+      background: #FFF8ED;
+      border: 1px solid #F7E4C5;
+      border-radius: 14px;
+      padding: 15px;
+      color: #78501B;
+      line-height: 1.5;
+      font-size: 13px
+    }
+
+    .page-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap
+    }
+
+    .form-card {
+      max-width: 1000px
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 19px
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      margin: 0 0 7px;
+      color: #55566B
+    }
+
+    .field .hint {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 5px;
+      display: block
+    }
+
+    .full {
+      grid-column: 1/-1
+    }
+
+    .form-footer {
+      padding: 15px 19px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .stepper {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 16px 19px;
+      background: #FBFAFF;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 800
+    }
+
+    .step span {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: #EAEAF1;
+      display: grid;
+      place-items: center
+    }
+
+    .step.active {
+      color: var(--purple-dark)
+    }
+
+    .step.active span {
+      background: var(--purple);
+      color: #fff
+    }
+
+    .step-line {
+      height: 1px;
+      width: 28px;
+      background: #DDDCE8
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 17px;
+      border-bottom: 1px solid var(--line);
+      overflow: auto
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      padding: 9px 13px;
+      border-radius: 9px;
+      color: #6C6C80;
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    .tab.active {
+      background: #F0EEFF;
+      color: var(--purple-dark)
+    }
+
+    .empty {
+      padding: 35px;
+      text-align: center;
+      color: var(--muted)
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: #19172D88;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 15px
+    }
+
+    .modal-backdrop.show {
+      display: flex
+    }
+
+    .modal {
+      background: #fff;
+      width: min(650px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      border-radius: 18px;
+      box-shadow: 0 20px 70px #0003
+    }
+
+    .modal-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .modal-head h3 {
+      margin: 0
+    }
+
+    .close {
+      border: 0;
+      background: #F1F1F6;
+      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      font-size: 19px
+    }
+
+    .modal-body {
+      padding: 20px
+    }
+
+    .modal-foot {
+      padding: 15px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #25233B;
+      color: #fff;
+      padding: 13px 17px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      z-index: 50;
+      display: none;
+      font-size: 13px
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px
+    }
+
+    .detail-box {
+      background: #FAFAFD;
+      padding: 12px;
+      border-radius: 11px
+    }
+
+    .detail-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 5px
+    }
+
+    .detail-box b {
+      font-size: 13px
+    }
+
+    .timeline {
+      border-left: 2px solid #E6E2FF;
+      margin: 12px 0 0 8px;
+      padding-left: 17px;
+      display: grid;
+      gap: 14px
+    }
+
+    .timeline div {
+      position: relative;
+      font-size: 12px
+    }
+
+    .timeline div:before {
       content: "";
       position: absolute;
-      inset: 2px;
+      left: -23px;
+      top: 3px;
+      width: 9px;
+      height: 9px;
+      background: var(--purple);
+      border-radius: 50%
+    }
+
+    .lang-toggle {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 30px;
+      padding: 8px 12px;
+      font-weight: 800;
+      color: #666
+    }
+
+    /* Desktop-application style horizontal header navigation */
+    .app {
+      display: block;
+      min-height: 100vh
+    }
+
+    .app-header {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 241, 247, 0.96) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #dfe0ec;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .app-header-top {
+      max-width: 1600px;
+      margin: auto;
+      padding: 10px 26px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+      padding: 0 18px 0 0;
+      border: 0;
+      border-right: 1px solid #e0e1ec
+    }
+
+    .top-actions {
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      padding-left: 16px;
+      border-left: 1px solid #e0e1ec
+    }
+
+    .app-header .pill {
+      background: #ffffff;
+      border: 1px solid #e1e2ee;
+      box-shadow: 0 2px 6px rgba(36, 35, 58, 0.04);
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4f5066
+    }
+
+    .app-header .lang-toggle {
+      background: #ffffff;
+      border: 1px solid #e1e2ee;
+      box-shadow: 0 2px 6px rgba(36, 35, 58, 0.04);
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #4f5066;
+      transition: border-color 180ms ease, color 180ms ease, transform 180ms ease
+    }
+
+    .app-header .lang-toggle:hover {
+      border-color: #c8c6e8;
+      color: var(--purple-dark);
+      transform: translateY(-1px)
+    }
+
+    .app-header .user {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #fff2e2 0%, #ffe0bd 100%);
+      border: 1.5px solid #f5cba0;
+      box-shadow: 0 2px 8px rgba(164, 91, 16, 0.14);
+      color: #9a520a;
+      font-size: 14px
+    }
+
+    .brand .brand-logo {
+      height: 34px;
+      width: auto;
+      display: block;
+      object-fit: contain
+    }
+
+    .brand strong {
+      font-size: 18px
+    }
+
+    .brand small {
+      font-weight: 700;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+      color: #77788e
+    }
+
+    .nav-top {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
+      padding: 6px 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      overflow-x: auto;
+    }
+
+    .nav-top::-webkit-scrollbar {
+      display: none
+    }
+
+    .nav-top .push-wrap {
+      position: relative;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 84px;
+      height: 50px;
+      border-radius: 12px;
+      background-color: transparent;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0);
+      transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1)
+    }
+
+    .nav-top .push-wrap:hover {
+      background-color: #ff6b00;
+      box-shadow: inset 0 0 0 2.5px #252525, inset 2px 3px 6px rgba(140, 45, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.18)
+    }
+
+    .nav-top .push-wrap:has(.push-btn.is-pressed),
+    .nav-top .push-wrap:has(.push-btn:active),
+    .nav-top .push-wrap:has(.push-btn.active) {
+      background-color: #e65c00;
+      box-shadow: inset 0 0 0 3px #1f1f1f, inset 3px 4px 8px rgba(120, 38, 0, 0.6), 0 2px 5px rgba(0, 0, 0, 0.22);
+      transition-duration: 220ms
+    }
+
+    .nav-top button.push-btn {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 7px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #2c2c2c;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      background: radial-gradient(115% 95% at 32% 24%, rgba(255, 255, 255, 0.72) 0%, rgba(242, 242, 242, 0.35) 38%, rgba(218, 218, 218, 0.2) 72%, rgba(175, 175, 175, 0.35) 100%), linear-gradient(162deg, #efefef 0%, #e8e8e8 48%, #dadada 80%, #c9c9c9 100%);
+      box-shadow: inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.96), inset 4px 5px 10px rgba(255, 255, 255, 0.7), inset -3px -5px 9px rgba(0, 0, 0, 0.16), inset -1px -1.5px 2px rgba(0, 0, 0, 0.28), 1.5px 2px 2.5px -1px rgba(0, 0, 0, 0.52), 2px 5px 8px -2px rgba(0, 0, 0, 0.22), 3px 9px 14px -3px rgba(0, 0, 0, 0.18);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.7s ease
+    }
+
+    .nav-top button.push-btn::before {
+      content: "";
+      position: absolute;
+      inset: 1.5px;
       border-radius: inherit;
       pointer-events: none;
-      background: linear-gradient(160deg,
-          rgba(255, 255, 255, 0.45) 0%,
-          rgba(255, 255, 255, 0) 36%,
-          rgba(0, 0, 0, 0) 72%,
-          rgba(0, 0, 0, 0.08) 100%);
-      transition: opacity 0.7s ease;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 36%, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 0.08) 100%);
+      transition: opacity 0.7s ease
     }
 
-    /* Hover state: semi-recessed flush inside thin dark rim */
-    .push-wrap:hover .push-btn {
-      transform: translate(0.5px, 1px) scale(0.975);
-      transform: translate(0.5px, 1px) scale(0.982, 0.972);
-      background:
-        radial-gradient(90% 82% at 50% 50%,
-          #d7d7d7 0%,
-          #dadada 62%,
-          #e1e1e1 78%,
-          #c2c2c2 92%,
-          #9a9a9a 100%);
-      box-shadow:
-        inset 3px 5px 12px rgba(0, 0, 0, 0.24),
-        inset -2px -4px 10px rgba(0, 0, 0, 0.18),
-        inset 0 0 6px rgba(0, 0, 0, 0.1),
-        0 0 6px 2px rgba(0, 0, 0, 0.5);
+    .nav-top button.push-btn .ico {
+      font-size: 16px;
+      line-height: 1;
+      width: auto
+    }
+
+    .nav-top .push-wrap:hover button.push-btn {
+      transform: translate(0.5px, 1px) scale(0.94, 0.91);
+      background: radial-gradient(90% 82% at 50% 50%, #d7d7d7 0%, #dadada 62%, #e1e1e1 78%, #c2c2c2 92%, #9a9a9a 100%);
+      box-shadow: inset 2px 4px 8px rgba(0, 0, 0, 0.24), inset -2px -3px 7px rgba(0, 0, 0, 0.18), inset 0 0 4px rgba(0, 0, 0, 0.1), 0 0 4px 1px rgba(180, 70, 0, 0.35);
+      color: #2c2c2c;
+      text-shadow: none
+    }
+
+    .nav-top .push-wrap:hover button.push-btn::before {
+      opacity: 0
+    }
+
+    .nav-top .push-wrap:hover button.push-btn.is-pressed,
+    .nav-top .push-wrap:hover button.push-btn:active,
+    .nav-top button.push-btn.is-pressed,
+    .nav-top button.push-btn:active,
+    .nav-top button.push-btn.active {
+      transform: translate(1.5px, 2px) scale(0.89, 0.85);
+      background: radial-gradient(86% 78% at 50% 52%, #d2d2d2 0%, #d6d6d6 58%, #e2e2e2 76%, #bcbcbc 91%, #888888 100%);
+      box-shadow: inset 3px 6px 12px rgba(0, 0, 0, 0.34), inset -2px -4px 9px rgba(0, 0, 0, 0.24), inset 0 0 6px rgba(0, 0, 0, 0.18), 0 0 6px 2px rgba(150, 55, 0, 0.48);
+      color: #2c2c2c;
       text-shadow: none;
+      transition-duration: 220ms
     }
 
-    .push-wrap:hover .push-btn::before {
-      opacity: 0;
+    .nav-top button.push-btn.is-pressed::before,
+    .nav-top button.push-btn:active::before,
+    .nav-top button.push-btn.active::before {
+      opacity: 0
     }
 
-    .push-btn:focus-visible {
-      box-shadow:
-        inset 2px 3px 3px rgba(255, 255, 255, 0.96),
-        inset 6px 8px 16px rgba(255, 255, 255, 0.7),
-        inset -4px -8px 14px rgba(0, 0, 0, 0.16),
-        inset -1px -2px 3px rgba(0, 0, 0, 0.3),
-        2px 3px 3px -1px rgba(0, 0, 0, 0.58),
-        4px 10px 14px -2px rgba(0, 0, 0, 0.24),
-        6px 20px 28px -4px rgba(0, 0, 0, 0.22),
-        0 0 0 4px rgba(44, 44, 44, 0.2);
+    .main {
+      margin: 0 auto;
+      width: 100%;
+      padding: 24px 30px 50px;
+      max-width: 1600px
     }
 
-    /* Active / Click state: pushed deep into the dark well */
-    .push-wrap:hover .push-btn.is-pressed,
-    .push-wrap:hover .push-btn:active,
-    .push-btn.is-pressed,
-    .push-btn:active {
-      transform: translate(2.5px, 3.5px) scale(0.915);
-      transform: translate(2.5px, 3.5px) scale(0.93, 0.9);
-      background:
-        radial-gradient(86% 78% at 50% 52%,
-          #d2d2d2 0%,
-          #d6d6d6 58%,
-          #e2e2e2 76%,
-          #bcbcbc 91%,
-          #888888 100%);
-      box-shadow:
-        inset 5px 9px 18px rgba(0, 0, 0, 0.34),
-        inset -3px -6px 14px rgba(0, 0, 0, 0.24),
-        inset 0 0 10px rgba(0, 0, 0, 0.18),
-        0 0 10px 4px rgba(0, 0, 0, 0.72);
-      text-shadow: none;
-      transition-duration: 220ms;
+    .topbar {
+      margin-bottom: 20px
     }
 
-    .push-btn.is-pressed::before,
-    .push-btn:active::before {
-      opacity: 0;
+    @media(max-width:760px) {
+      .app-header-top {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 8px
+      }
+
+      .brand {
+        border-right: 0;
+        padding-right: 0
+      }
+
+      .top-actions {
+        border-left: 0;
+        padding-left: 0
+      }
+
+      .app-header-top .pill {
+        display: none
+      }
+
+      .nav-top {
+        order: 3;
+        flex: 1 0 100%;
+        justify-content: flex-start;
+        padding: 6px 2px 10px;
+        gap: 8px
+      }
+
+      .nav-top .push-wrap {
+        min-width: 78px;
+        height: 48px
+      }
+
+      .nav-top button.push-btn {
+        padding: 6px 9px;
+        font-size: 10px
+      }
+
+      .main {
+        margin: 0;
+        width: 100%;
+        padding: 17px 14px 35px
+      }
+
+      .topbar {
+        align-items: center
+      }
+
+      .page-title h1 {
+        font-size: 21px
+      }
+    }
+
+    @media(max-width:1100px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .two-col {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:760px) {
+      .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 17px 14px 35px
+      }
+
+      .topbar {
+        align-items: center
+      }
+
+      .page-title h1 {
+        font-size: 21px
+      }
+
+      .top-actions .pill {
+        display: none
+      }
+
+      .stats {
+        gap: 9px
+      }
+
+      .card {
+        padding: 13px
+      }
+
+      .stat-icon {
+        width: 38px;
+        height: 38px
+      }
+
+      .stat strong {
+        font-size: 19px
+      }
+
+      .quick-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .quick {
+        padding: 12px;
+        gap: 9px
+      }
+
+      .quick .qico {
+        width: 37px;
+        height: 37px
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        padding: 14px
+      }
+
+      .full {
+        grid-column: auto
+      }
+
+      .section-head {
+        align-items: flex-start
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media(max-width:420px) {
+      .quick-grid {
+        grid-template-columns: 1fr
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .stat strong {
+        font-size: 17px
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media print {
+
+      .app-header,
+      .topbar,
+      .page-actions,
+      .btn,
+      .filters,
+      .modal-backdrop {
+        display: none !important
+      }
+
+      .main {
+        margin: 0;
+        width: 100%;
+        padding: 0
+      }
+
+      .panel,
+      .card {
+        box-shadow: none
+      }
     }
   </style>
 </head>
 
 <body>
-  <div class="push-wrap">
-    <button type="button" class="push-btn" id="pushBtn" aria-label="Push">
-      Push
-    </button>
+  <div class="app">
+    <header class="app-header">
+      <div class="app-header-top">
+        <div class="brand">
+          <img class="brand-logo" src="WHITE-BACKGND.png" alt="Pay Kar">
+          <small>Cheque Management</small>
+        </div>
+        <nav class="nav nav-top" aria-label="Main navigation">
+          <span class="push-wrap"><button class="push-btn active" data-view="dashboard"><span
+                class="ico">▦</span><span>Dashboard</span></button></span>
+          <span class="push-wrap"><button class="push-btn" data-view="received"><span
+                class="ico">⬇</span><span>Received</span></button></span>
+          <span class="push-wrap"><button class="push-btn" data-view="issued"><span
+                class="ico">⬆</span><span>Issued</span></button></span>
+          <span class="push-wrap"><button class="push-btn" data-view="forwarded"><span
+                class="ico">⇢</span><span>Forwarded</span></button></span>
+          <span class="push-wrap"><button class="push-btn" data-view="replacement"><span
+                class="ico">🔁</span><span>Replacement</span></button></span>
+          <span class="push-wrap"><button class="push-btn" data-view="bounced"><span class="ico">!</span><span>Bounced /
+                Return</span></button></span>
+          <span class="push-wrap"><button class="push-btn" data-view="reports"><span
+                class="ico">▤</span><span>Reports</span></button></span>
+          <span class="push-wrap"><button class="push-btn" data-view="settings"><span class="ico">⚙</span><span>Bank
+                Settings</span></button></span>
+        </nav>
+        <div class="top-actions"><span class="pill">🏢 Demo Company · Karachi</span><button class="lang-toggle"
+            id="langBtn">EN / اردو</button>
+          <div class="user">A</div>
+        </div>
+      </div>
+    </header>
+    <main class="main">
+      <header class="topbar">
+        <div class="page-title">
+          <h1 id="pageHeading">Cheque Dashboard</h1>
+          <p id="pageSub">Aasaan hisaab — see every cheque in one place.</p>
+        </div>
+        <div class="page-actions"><button class="btn btn-primary btn-sm" onclick="openForm('received')">＋ Receive
+            Cheque</button><button class="btn btn-outline btn-sm" onclick="openForm('issued')">＋ Issue Cheque</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="grid stats">
+          <div class="card stat">
+            <div class="stat-icon bg-purple">📥</div>
+            <div><small>Received / وصول ہوئے</small><strong id="statReceived">Rs 850,000</strong></div>
+          </div>
+          <div class="card stat">
+            <div class="stat-icon bg-amber">⏳</div>
+            <div><small>Waiting / انتظار</small><strong id="statPending">Rs 250,000</strong></div>
+          </div>
+          <div class="card stat">
+            <div class="stat-icon bg-green">✓</div>
+            <div><small>Cleared / پاس</small><strong id="statCleared">Rs 500,000</strong></div>
+          </div>
+          <div class="card stat">
+            <div class="stat-icon bg-red">!</div>
+            <div><small>Bounced / واپس</small><strong id="statBounced">Rs 100,000</strong></div>
+          </div>
+        </div>
+        <div class="section-head">
+          <div>
+            <h2>What do you want to do? / کیا کرنا ہے؟</h2>
+            <p>Big buttons — choose one simple action.</p>
+          </div>
+        </div>
+        <div class="grid quick-grid">
+          <button class="quick" onclick="openForm('received')"><span class="qico">📥</span><span><b>Cheque
+                Received</b><small>Customer se cheque mila</small></span></button>
+          <button class="quick" onclick="openForm('issued')"><span class="qico">📤</span><span><b>Make New
+                Cheque</b><small>Supplier ko cheque dena</small></span></button>
+          <button class="quick" onclick="openForm('forward')"><span class="qico">➡️</span><span><b>Forward to
+                Supplier</b><small>Wohi cheque aagay dein</small></span></button>
+          <button class="quick" onclick="openForm('replacement')"><span class="qico">🔁</span><span><b>Replace
+                Payment</b><small>Naya cheque, cash ya bank</small></span></button>
+        </div>
+        <div class="grid two-col" style="margin-top:19px">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Recent Cheques / تازہ چیک</h3>
+                <p>Latest activity in your business</p>
+              </div><button class="btn btn-light btn-sm" onclick="showView('received')">See all →</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cheque / Party</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentRows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Follow-up / یاد دہانی</h3>
+                <p>Things that need your attention</p>
+              </div>
+            </div>
+            <div class="activity">
+              <div class="activity-item"><span class="dot" style="background:var(--amber)"></span>
+                <div><b>Cheque 001246 — XYZ Store</b><small>Rs 200,000 · Bank clearance check karain</small></div>
+              </div>
+              <div class="activity-item"><span class="dot" style="background:var(--red)"></span>
+                <div><b>Cheque 001247 — Ali Enterprises</b><small>Rs 100,000 · Bounce reason aur replacement add
+                    karain</small></div>
+              </div>
+              <div class="activity-item"><span class="dot" style="background:var(--purple)"></span>
+                <div><b>Supplier follow-up</b><small>Forwarded cheque ki confirmation lein</small></div>
+              </div>
+              <div class="help-box">💡 <b>Yaad rakhein:</b> Cheque milna aur cheque clear hona alag cheezein hain. Bank
+                se confirm hone par hi Clear karein.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-received">
+        <div class="section-head">
+          <div>
+            <h2>Received Cheques / وصول شدہ چیک</h2>
+            <p>Customer ya doosri party se milne wale cheques.</p>
+          </div><button class="btn btn-primary" onclick="openForm('received')">＋ Add Received Cheque</button>
+        </div>
+        <div class="panel">
+          <div class="filters"><input id="receivedSearch" placeholder="Search cheque, customer, bank..."
+              oninput="renderTables()"><select id="receivedStatus" onchange="renderTables()">
+              <option value="">All status</option>
+              <option>In Hand</option>
+              <option>Forwarded</option>
+              <option>Pending</option>
+              <option>Cleared</option>
+              <option>Bounced</option>
+            </select></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cheque / Date</th>
+                  <th>Received From</th>
+                  <th>Bank</th>
+                  <th>Amount</th>
+                  <th>Where is cheque?</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="receivedRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-issued">
+        <div class="section-head">
+          <div>
+            <h2>Issued Cheques / جاری کیے گئے چیک</h2>
+            <p>Apni company ke bank se supplier ya doosri party ko diye gaye cheques.</p>
+          </div><button class="btn btn-primary" onclick="openForm('issued')">＋ Make Cheque</button>
+        </div>
+        <div class="panel">
+          <div class="filters"><input id="issuedSearch" placeholder="Search cheque, supplier, bank..."
+              oninput="renderTables()"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cheque / Date</th>
+                  <th>Pay To</th>
+                  <th>Our Bank</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="issuedRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-forwarded">
+        <div class="section-head">
+          <div>
+            <h2>Forwarded Cheques / آگے دیے گئے چیک</h2>
+            <p>Customer ka wohi cheque jo supplier ko diya gaya.</p>
+          </div><button class="btn btn-primary" onclick="openForm('forward')">⇢ Forward Cheque</button>
+        </div>
+        <div class="help-box" style="margin-bottom:13px">Important: Forward karne par naya cheque nahi banta. Original
+          cheque number aur record wahi rehta hai.</div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Original Cheque</th>
+                  <th>Received From</th>
+                  <th>Given To</th>
+                  <th>Invoice</th>
+                  <th>Amount</th>
+                  <th>Custody / Status</th>
+                </tr>
+              </thead>
+              <tbody id="forwardedRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-replacement">
+        <div class="section-head">
+          <div>
+            <h2>Replacement Payments / بدل ادائیگی</h2>
+            <p>Bounced cheque ki jagah jo nayi payment mili ya di gayi.</p>
+          </div><button class="btn btn-primary" onclick="openForm('replacement')">＋ Add Replacement</button>
+        </div>
+        <div class="help-box" style="margin-bottom:13px">Ek bounced cheque ke badlay multiple payments ho sakti hain:
+          naya cheque + cash + bank transfer. Har payment alag record karein.</div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Original Cheque</th>
+                  <th>Party</th>
+                  <th>Method</th>
+                  <th>Reference</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="replacementRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-bounced">
+        <div class="section-head">
+          <div>
+            <h2>Bounced / Returned Cheques</h2>
+            <p>Bank ne cheque wapas kar diya — reason aur next payment record karein.</p>
+          </div><button class="btn btn-primary" onclick="openForm('bounce')">＋ Record Bounce</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cheque</th>
+                  <th>Party</th>
+                  <th>Amount</th>
+                  <th>Reason</th>
+                  <th>Return Date</th>
+                  <th>Next Step</th>
+                </tr>
+              </thead>
+              <tbody id="bouncedRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="section-head">
+          <div>
+            <h2>Reports / رپورٹس</h2>
+            <p>Business ke cheques ka hisaab.</p>
+          </div><button class="btn btn-outline" onclick="window.print()">🖨 Print Report</button>
+        </div>
+        <div class="grid stats">
+          <div class="card stat">
+            <div class="stat-icon bg-blue">📚</div>
+            <div><small>Total records</small><strong id="reportCount">3</strong></div>
+          </div>
+          <div class="card stat">
+            <div class="stat-icon bg-purple">⇢</div>
+            <div><small>Forwarded</small><strong id="reportForwarded">1</strong></div>
+          </div>
+          <div class="card stat">
+            <div class="stat-icon bg-red">!</div>
+            <div><small>Bounced</small><strong id="reportBounce">1</strong></div>
+          </div>
+          <div class="card stat">
+            <div class="stat-icon bg-green">✓</div>
+            <div><small>Replacement entries</small><strong id="reportReplacement">1</strong></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>All Cheques / مکمل فہرست</h3>
+              <p>Demo data — use search in other tabs for filtering.</p>
+            </div><button class="btn btn-light btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cheque</th>
+                  <th>Party</th>
+                  <th>Direction</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="reportRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-head">
+          <div>
+            <h2>Bank & Cheque Books / بینک سیٹنگ</h2>
+            <p>Company ke bank account aur cheque book details.</p>
+          </div><button class="btn btn-primary"
+            onclick="toast('Demo: bank account form can be connected in next version.')">＋ Add Bank Account</button>
+        </div>
+        <div class="grid two-col">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Company Bank Accounts</h3>
+                <p>Jis bank se aap cheque issue karte hain.</p>
+              </div>
+            </div>
+            <div class="activity">
+              <div class="activity-item"><span class="dot"></span>
+                <div><b>HBL — Pay Kar Business</b><small>Account ending 4582 · Current · Active</small></div>
+              </div>
+              <div class="activity-item"><span class="dot"></span>
+                <div><b>Meezan Bank — Pay Kar Business</b><small>Account ending 9021 · Current · Active</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Cheque Books</h3>
+                <p>Cheque number range aur remaining leaves.</p>
+              </div>
+            </div>
+            <div class="activity">
+              <div class="activity-item"><span class="dot" style="background:var(--green)"></span>
+                <div><b>HBL Book 000100–000150</b><small>31 leaves remaining · Active</small></div>
+              </div>
+              <div class="activity-item"><span class="dot" style="background:var(--amber)"></span>
+                <div><b>Meezan Book 002001–002050</b><small>12 leaves remaining · Low stock</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="help-box" style="margin-top:15px">Setup note: Actual bank account setup, cheque book number
+          validation, user permissions and bank-specific cheque print alignment will connect to your Pay Kar backend.
+          This page is a front-end demo.</div>
+      </section>
+    </main>
   </div>
 
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Add Record</h3><small id="modalSub" style="color:var(--muted)">Fill in the simple details
+            below.</small>
+        </div><button class="close" onclick="closeModal()">×</button>
+      </div>
+      <div id="modalContent" class="modal-body"></div>
+      <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button
+          class="btn btn-primary" id="saveBtn" onclick="saveForm()">Save Record ✓</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
   <script>
+    const records = [
+      { id: 1, no: "001245", date: "2026-12-05", party: "ABC Traders", bank: "HBL", amount: 500000, direction: "Received", status: "Forwarded", custody: "XYZ Suppliers", invoice: "PUR-1024", reason: "", type: "Normal" },
+      { id: 2, no: "001246", date: "2026-12-08", party: "XYZ Store", bank: "Meezan Bank", amount: 200000, direction: "Received", status: "Pending", custody: "In Hand", invoice: "SAL-2088", reason: "", type: "Normal" },
+      { id: 3, no: "001247", date: "2026-12-09", party: "Ali Enterprises", bank: "UBL", amount: 100000, direction: "Received", status: "Bounced", custody: "Returned to Business", invoice: "SAL-2091", reason: "Insufficient funds", type: "Normal" },
+      { id: 4, no: "000789", date: "2026-12-10", party: "Star Distributors", bank: "HBL (Company)", amount: 75000, direction: "Issued", status: "Issued", custody: "With Supplier", invoice: "PUR-1030", reason: "", type: "Normal" }
+    ];
+    const forwarded = [{ no: "001245", from: "ABC Traders", to: "XYZ Suppliers", invoice: "PUR-1024", amount: 500000, status: "Forwarded · Waiting" }];
+    const replacements = [{ original: "001247", party: "Ali Enterprises", method: "Bank Transfer", ref: "TRX-778812", amount: 40000, status: "Confirmed" }];
+    const bounces = [{ no: "001247", party: "Ali Enterprises", amount: 100000, reason: "Insufficient funds", date: "2026-12-09", next: "Replacement pending · Rs 60,000" }];
+    let formType = "", editingId = null, currentLang = "en";
+    const titles = { dashboard: ["Cheque Dashboard", "Aasaan hisaab — see every cheque in one place."], received: ["Received Cheques", "Customer ya doosri party se milne wale cheques."], issued: ["Issued Cheques", "Apni company ke bank se diye gaye cheques."], forwarded: ["Forwarded Cheques", "Customer ka wohi cheque jo supplier ko diya gaya."], replacement: ["Replacement Payments", "Bounced cheque ki jagah hone wali payment."], bounced: ["Bounced / Returned", "Cheque wapas aaya — reason aur next step."], reports: ["Cheque Reports", "Business ke cheques ka hisaab."], settings: ["Bank & Cheque Books", "Company bank accounts aur cheque book setup."] };
+    function showView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      document.getElementById("pageHeading").textContent = titles[name][0];
+      document.getElementById("pageSub").textContent = titles[name][1];
+      renderTables();
+    }
+    document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+    function money(n) { return "Rs " + Number(n || 0).toLocaleString("en-PK") }
+    function badge(s) { let c = ["Cleared", "Confirmed"].includes(s) ? "s-green" : ["Pending", "Forwarded", "Issued", "Replacement Pending", "In Hand"].includes(s) ? "s-amber" : ["Bounced", "Returned"].includes(s) ? "s-red" : ["Received"].includes(s) ? "s-blue" : "s-gray"; return `<span class="status ${c}">${s}</span>` }
+    function renderTables() {
+      const received = records.filter(r => r.direction === "Received"), issued = records.filter(r => r.direction === "Issued");
+      const rs = (document.getElementById("receivedSearch")?.value || "").toLowerCase(), st = document.getElementById("receivedStatus")?.value || "";
+      const filtered = received.filter(r => (!rs || [r.no, r.party, r.bank].join(" ").toLowerCase().includes(rs)) && (!st || r.status === st));
+      document.getElementById("receivedRows").innerHTML = filtered.map(r => `<tr><td><strong>#${r.no}</strong><small>${r.date}</small></td><td>${r.party}</td><td>${r.bank}</td><td><b>${money(r.amount)}</b></td><td>${r.custody}</td><td>${badge(r.status)}</td><td><button class="btn btn-light btn-sm" onclick="viewRecord(${r.id})">View</button></td></tr>`).join("") || emptyRow(7);
+      const is = (document.getElementById("issuedSearch")?.value || "").toLowerCase();
+      document.getElementById("issuedRows").innerHTML = issued.filter(r => !is || [r.no, r.party, r.bank].join(" ").toLowerCase().includes(is)).map(r => `<tr><td><strong>#${r.no}</strong><small>${r.date}</small></td><td>${r.party}</td><td>${r.bank}</td><td><b>${money(r.amount)}</b></td><td>${badge(r.status)}</td><td><button class="btn btn-light btn-sm" onclick="viewRecord(${r.id})">View</button></td></tr>`).join("") || emptyRow(6);
+      document.getElementById("forwardedRows").innerHTML = forwarded.map(r => `<tr><td><b>#${r.no}</b></td><td>${r.from}</td><td>${r.to}</td><td>${r.invoice}</td><td><b>${money(r.amount)}</b></td><td>${badge(r.status)}</td></tr>`).join("") || emptyRow(6);
+      document.getElementById("replacementRows").innerHTML = replacements.map(r => `<tr><td><b>#${r.original}</b></td><td>${r.party}</td><td>${r.method}</td><td>${r.ref}</td><td><b>${money(r.amount)}</b></td><td>${badge(r.status)}</td></tr>`).join("") || emptyRow(6);
+      document.getElementById("bouncedRows").innerHTML = bounces.map(r => `<tr><td><b>#${r.no}</b></td><td>${r.party}</td><td><b>${money(r.amount)}</b></td><td>${r.reason}</td><td>${r.date}</td><td>${r.next}</td></tr>`).join("") || emptyRow(6);
+      document.getElementById("reportRows").innerHTML = records.map(r => `<tr><td>#${r.no}</td><td>${r.party}</td><td>${r.direction}</td><td>${money(r.amount)}</td><td>${badge(r.status)}</td></tr>`).join("");
+      document.getElementById("recentRows").innerHTML = records.slice(0, 4).map(r => `<tr><td><b>#${r.no}</b><small>${r.party}</small></td><td><b>${money(r.amount)}</b></td><td>${badge(r.status)}</td></tr>`).join("");
+      document.getElementById("reportCount").textContent = records.length;
+      document.getElementById("reportForwarded").textContent = forwarded.length;
+      document.getElementById("reportBounce").textContent = bounces.length;
+      document.getElementById("reportReplacement").textContent = replacements.length;
+    }
+    function emptyRow(n) { return `<tr><td colspan="${n}"><div class="empty">No records found / کوئی ریکارڈ نہیں</div></td></tr>` }
+    function openForm(type) {
+      formType = type; editingId = null;
+      const config = {
+        received: {
+          title: "Cheque Received / چیک وصول کریں", sub: "Customer se cheque mila? Yahan likhein.", fields: [
+            ["party", "Customer / Company Name", "text", "ABC Traders"], ["no", "Cheque Number / چیک نمبر", "text", "001248"], ["date", "Cheque Date / چیک کی تاریخ", "date", ""], ["amount", "Amount / رقم (Rs)", "number", ""], ["bank", "Cheque Bank / کس بینک کا چیک؟", "text", "HBL"], ["drawer", "Account Holder / کس کے اکاؤنٹ کا؟", "text", "ABC Traders"], ["invoice", "Invoice Number / کس بل کے بدلے؟", "text", "SAL-2100"], ["custody", "Cheque kahan hai? / ابھی کس کے پاس؟", "select", "In Hand", ["In Hand", "With Staff"]], ["type", "Cheque Type / چیک کی قسم", "select", "Normal", ["Normal", "Post-dated (PDC)", "Security"]], ["notes", "Remarks / مزید بات", "textarea", ""]]
+        },
+        issued: {
+          title: "Make New Cheque / نیا چیک بنائیں", sub: "Apni company ke bank se supplier ko cheque dein.", fields: [
+            ["party", "Pay To / کس کو دینا ہے؟", "text", "XYZ Suppliers"], ["no", "Cheque Number / چیک نمبر", "text", "000790"], ["date", "Cheque Date / تاریخ", "date", ""], ["amount", "Amount / رقم (Rs)", "number", ""], ["bank", "Our Bank Account / اپنا بینک", "select", "HBL (Company)", ["HBL (Company)", "Meezan Bank (Company)"]], ["invoice", "Purchase Invoice / کس بل کے بدلے؟", "text", "PUR-1031"], ["custody", "Cheque status / چیک کہاں ہے؟", "select", "Prepared", ["Prepared", "Issued"]], ["notes", "Remarks / مزید بات", "textarea", ""]]
+        },
+        forward: {
+          title: "Forward Cheque to Supplier / سپلائر کو دیں", sub: "Wohi customer cheque supplier ko dein. Naya cheque number na banayein.", fields: [
+            ["no", "Original Cheque Number / اصل چیک", "select", "001245", records.filter(r => r.direction === "Received").map(r => r.no)], ["party", "Supplier Name / سپلائر", "text", "XYZ Suppliers"], ["invoice", "Purchase Invoice / خریداری بل", "text", "PUR-1024"], ["date", "Forwarding Date / دینے کی تاریخ", "date", ""], ["amount", "Forward Amount / کتنی رقم؟", "number", ""], ["receivedBy", "Supplier ne kis ne liya? / وصول کرنے والا", "text", ""], ["notes", "Handover proof / رسید یا نوٹ", "textarea", ""]]
+        },
+        bounce: {
+          title: "Record Bounced Cheque / چیک واپس آیا", sub: "Bank ne cheque wapas kiya? Reason zaroor likhein.", fields: [
+            ["no", "Cheque Number / چیک نمبر", "select", "001247", records.map(r => r.no)], ["date", "Return Date / واپس آنے کی تاریخ", "date", ""], ["reason", "Bounce Reason / واپس آنے کی وجہ", "select", "Insufficient funds", ["Insufficient funds", "Signature mismatch", "Account closed", "Payment stopped", "Stale cheque", "Date problem", "Other"]], ["charges", "Bank Charges / بینک چارجز", "number", ""], ["memo", "Bank Return Memo No. / بینک سلپ نمبر", "text", ""], ["notes", "Other details / تفصیل", "textarea", ""]]
+        },
+        replacement: {
+          title: "Replacement Payment / بدل ادائیگی", sub: "Purane bounced cheque ke badlay payment add karein.", fields: [
+            ["no", "Original Bounced Cheque / پرانا چیک", "select", "001247", records.filter(r => r.status === "Bounced").map(r => r.no)], ["method", "Payment Method / ادائیگی کیسے ہوئی؟", "select", "Bank Transfer", ["New Cheque", "Cash", "Bank Transfer", "Pending / Promise"]], ["ref", "New Cheque / Receipt / Transfer No.", "text", "TRX-778813"], ["date", "Payment Date / تاریخ", "date", ""], ["amount", "Replacement Amount / کتنی رقم؟", "number", ""], ["bank", "Bank / Cash Account / اکاؤنٹ", "text", ""], ["notes", "Details / مزید بات", "textarea", ""]]
+        }
+      };
+      const c = config[type]; document.getElementById("modalTitle").textContent = c.title; document.getElementById("modalSub").textContent = c.sub;
+      document.getElementById("modalContent").innerHTML = `<div class="form-grid">${c.fields.map(f => fieldHTML(f)).join("")}<div class="full help-box">Check the details before saving. / محفوظ کرنے سے پہلے معلومات چیک کریں۔</div></div>`;
+      document.getElementById("modalBackdrop").classList.add("show");
+    }
+    function fieldHTML(f) {
+      const [id, label, type, placeholder, options] = f;
+      let el = "";
+      if (type === "select") el = `<select id="f_${id}">${(options || []).map(o => `<option>${o}</option>`).join("")}</select>`;
+      else if (type === "textarea") el = `<textarea id="f_${id}" rows="2" placeholder="${placeholder || ""}"></textarea>`;
+      else el = `<input id="f_${id}" type="${type}" placeholder="${placeholder || ""}" ${type === "number" ? 'min="1"' : ''}>`;
+      return `<div class="field ${id === "notes" ? "full" : ""}"><label for="f_${id}">${label}</label>${el}</div>`;
+    }
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("show") }
+    function val(id) { return document.getElementById("f_" + id)?.value || "" }
+    function saveForm() {
+      if (formType === "received" || formType === "issued") {
+        const amount = Number(val("amount")); if (!val("party") || !val("no") || !amount) { toast("Please enter party, cheque number and amount."); return }
+        records.unshift({ id: Date.now(), no: val("no"), date: val("date") || new Date().toISOString().slice(0, 10), party: val("party"), bank: val("bank"), amount, direction: formType === "received" ? "Received" : "Issued", status: formType === "received" ? "Received" : val("custody"), custody: val("custody") || "In Hand", invoice: val("invoice"), reason: "", type: val("type") || "Normal" });
+      } else if (formType === "forward") {
+        const r = records.find(x => x.no === val("no")); const amount = Number(val("amount"));
+        if (!r || !val("party") || !amount || amount > r.amount) { toast("Select cheque, supplier and valid amount."); return }
+        r.status = "Forwarded"; r.custody = val("party");
+        forwarded.unshift({ no: r.no, from: r.party, to: val("party"), invoice: val("invoice"), amount, status: "Forwarded · Waiting" });
+      } else if (formType === "bounce") {
+        const r = records.find(x => x.no === val("no")); if (!r) { toast("Cheque not found."); return }
+        r.status = "Bounced"; r.reason = val("reason"); r.custody = "Returned to Business";
+        bounces.unshift({ no: r.no, party: r.party, amount: r.amount, reason: val("reason"), date: val("date") || new Date().toISOString().slice(0, 10), next: "Replacement pending" });
+      } else if (formType === "replacement") {
+        const r = records.find(x => x.no === val("no")); const amount = Number(val("amount")); if (!r || !amount) { toast("Select original cheque and enter amount."); return }
+        replacements.unshift({ original: r.no, party: r.party, method: val("method"), ref: val("ref") || "—", amount, status: val("method") === "Pending / Promise" ? "Pending" : "Confirmed" });
+      }
+      closeModal(); renderTables(); toast("Record saved in this demo. Backend connection is not included.");
+    }
+    function viewRecord(id) {
+      const r = records.find(x => x.id === id); if (!r) return;
+      document.getElementById("modalTitle").textContent = "Cheque Details / چیک کی تفصیل";
+      document.getElementById("modalSub").textContent = "Complete record and history";
+      document.getElementById("modalContent").innerHTML = `<div class="detail-grid">
+ <div class="detail-box"><small>Cheque Number</small><b>#${r.no}</b></div><div class="detail-box"><small>Amount / رقم</small><b>${money(r.amount)}</b></div>
+ <div class="detail-box"><small>Party / پارٹی</small><b>${r.party}</b></div><div class="detail-box"><small>Bank / بینک</small><b>${r.bank}</b></div>
+ <div class="detail-box"><small>Cheque Date</small><b>${r.date}</b></div><div class="detail-box"><small>Financial Status</small><b>${r.status}</b></div>
+ <div class="detail-box"><small>Physical Location / کس کے پاس</small><b>${r.custody}</b></div><div class="detail-box"><small>Invoice</small><b>${r.invoice || "Not linked"}</b></div></div>
+ <h4>History / مکمل تفصیل</h4><div class="timeline"><div><b>Cheque recorded</b><br><small>${r.date} · ${r.direction}</small></div>${r.status === "Forwarded" ? '<div><b>Forwarded to supplier</b><br><small>Same original cheque; no new cheque created.</small></div>' : ''}${r.status === "Bounced" ? `<div><b>Bounced / Returned</b><br><small>Reason: ${r.reason}</small></div>` : ''}</div>`;
+      document.getElementById("saveBtn").style.display = "none"; document.querySelector(".modal-foot .btn-outline").textContent = "Close";
+      document.getElementById("modalBackdrop").classList.add("show");
+    }
+    function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => t.style.display = "none", 3200) }
+    function exportCSV() {
+      const rows = [["Cheque", "Party", "Direction", "Amount", "Status"], ...records.map(r => [r.no, r.party, r.direction, r.amount, r.status])];
+      const csv = rows.map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(",")).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "pay-kar-cheque-report.csv"; a.click(); URL.revokeObjectURL(a.href);
+    }
+    document.getElementById("langBtn").onclick = () => toast("Roman Urdu and English labels are shown together for easy use.");
+    // Restore modal button defaults each time a form opens.
+    const originalOpenForm = openForm;
+    openForm = function (type) { document.getElementById("saveBtn").style.display = "inline-flex"; document.querySelector(".modal-foot .btn-outline").textContent = "Cancel"; originalOpenForm(type) };
+    renderTables();
     (() => {
-      const btn = document.getElementById("pushBtn");
       let audioCtx = null;
-
-      // Synthesize a subtle, realistic tactile switch click via Web Audio API
-      function playClickSound(isDown) {
+      function playClick(isDown) {
         try {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContext) return;
-          if (!audioCtx) audioCtx = new AudioContext();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(isDown ? 190 : 250, now);
+          const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+          if (!audioCtx) audioCtx = new AC(); if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = "triangle"; osc.frequency.setValueAtTime(isDown ? 190 : 250, now);
           osc.frequency.exponentialRampToValueAtTime(isDown ? 65 : 95, now + 0.03);
-
-          gain.gain.setValueAtTime(isDown ? 0.08 : 0.045, now);
+          gain.gain.setValueAtTime(isDown ? 0.07 : 0.04, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.035);
-        } catch (_) {
-          // Ignore audio errors if blocked by browser policy
-        }
+          osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.035);
+        } catch (_) { }
       }
-
-      function pressDown() {
-        if (!btn.classList.contains("is-pressed")) {
-          btn.classList.add("is-pressed");
-          playClickSound(true);
-        }
-      }
-
-      function releaseUp() {
-        if (btn.classList.contains("is-pressed")) {
-          btn.classList.remove("is-pressed");
-          playClickSound(false);
-        }
-      }
-
-      btn.addEventListener("pointerdown", (e) => {
-        if (e.button !== 0 && e.pointerType === "mouse") return;
-        btn.setPointerCapture(e.pointerId);
-        pressDown();
+      document.querySelectorAll(".nav-top .push-btn").forEach(btn => {
+        const down = () => { if (!btn.classList.contains("is-pressed")) { btn.classList.add("is-pressed"); playClick(true); } };
+        const up = () => { if (btn.classList.contains("is-pressed")) { btn.classList.remove("is-pressed"); playClick(false); } };
+        btn.addEventListener("pointerdown", e => { if (e.button === 0 || e.pointerType !== "mouse") down(); });
+        btn.addEventListener("pointerup", up); btn.addEventListener("pointercancel", up); btn.addEventListener("blur", up);
       });
-
-      btn.addEventListener("pointerup", releaseUp);
-      btn.addEventListener("pointercancel", releaseUp);
-
-      btn.addEventListener("keydown", (e) => {
-        if ((e.code === "Space" || e.code === "Enter") && !e.repeat) {
-          pressDown();
-        }
-      });
-
-      btn.addEventListener("keyup", (e) => {
-        if (e.code === "Space" || e.code === "Enter") {
-          releaseUp();
-        }
-      });
-
-      btn.addEventListener("blur", releaseUp);
     })();
   </script>
 </body>
