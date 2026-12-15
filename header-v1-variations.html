@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay Kar | 3 Variations of Tactile 3D Push Bar</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 0 60px;
+      font-family: "Segoe UI", Arial, "Noto Sans", sans-serif;
+      font-size: 15px;
+      color: #24233A;
+      background: #f2f4f9;
+    }
+
+    .showcase-wrap {
+      width: 100%;
+      display: grid;
+      gap: 36px;
+    }
+
+    .variant-block {
+      display: grid;
+      gap: 10px;
+    }
+
+    .variant-label {
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .variant-label strong {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1f2235;
+      letter-spacing: 0.2px;
+    }
+
+    .variant-label span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7088;
+    }
+
+    /* Shared Pure White Header Shell */
+    .hdr {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      border-top: 1px solid #e8eaf2;
+      border-bottom: 1px solid #e2e5ef;
+      box-shadow: 0 4px 18px rgba(24, 26, 48, 0.05);
+    }
+
+    .hdr-inner {
+      width: 100%;
+      min-height: 0;
+      padding: -1px 64px -1px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hdr-close {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 46px;
+      height: 32px;
+      border: 0;
+      padding: 0;
+      background: #e81123;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      z-index: 5;
+    }
+
+    .hdr-close:hover {
+      background: #c50f1f;
+    }
+
+    .hdr-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+      padding: 0 18px 0 0;
+      border-right: 1px solid #e6e8f0;
+    }
+
+    .hdr-brand img {
+      height: 32px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .hdr-brand small {
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #6f7289;
+    }
+
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      padding-left: 16px;
+      border-left: 1px solid #e6e8f0;
+    }
+
+    .hdr-fs {
+      background: #f8f9fc;
+      border: 1px solid #dfe2ee;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #3f4258;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .hdr-fs:hover {
+      background: #eef1f8;
+      border-color: #cfd4e6;
+    }
+
+    .hdr-user {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #fff3e3 0%, #ffe0bc 100%);
+      border: 1.5px solid #f4c794;
+      color: #9a520a;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .hdr-nav {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: safe center;
+      overflow-x: auto;
+    }
+
+    .hdr-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* =========================================================
+       VARIATION 1A: Mechanical Keycap 3D Push Bar (with LED)
+       ========================================================= */
+    .v1a .hdr-nav {
+      gap: 8px;
+      padding: 4px;
+    }
+
+    .v1a-well {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 14px;
+      background: #eceff6;
+      box-shadow: inset 0 2px 4px rgba(24, 26, 48, 0.12);
+    }
+
+    .v1a-btn {
+      position: relative;
+      flex: 0 0 auto;
+      min-width: 82px;
+      height: 46px;
+      border: 0;
+      border-bottom: 4px solid rgba(0, 0, 0, 0.28);
+      border-radius: 11px;
+      padding: 5px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--c) 88%, #ffffff) 0%, var(--c) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 4px rgba(20, 20, 40, 0.16);
+      text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.25);
+      transition: transform 0.14s ease, border-bottom-width 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .v1a-btn::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .v1a-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .v1a-btn:active,
+    .v1a-btn.active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+      filter: brightness(0.94);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28), 0 0 0 2px rgba(36, 35, 58, 0.18);
+    }
+
+    .v1a-btn.active::after {
+      background: #ffffff;
+      box-shadow: 0 0 6px #ffffff, 0 0 10px rgba(255, 255, 255, 0.9);
+    }
+
+    .v1a-btn .ico {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       VARIATION 1B: Glossy Gel 3D Push Bar (Colored Glow)
+       ========================================================= */
+    .v1b .hdr-nav {
+      gap: 9px;
+      padding: 5px 4px;
+    }
+
+    .v1b-btn {
+      position: relative;
+      flex: 0 0 auto;
+      min-width: 84px;
+      height: 48px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 14px;
+      padding: 6px 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #ffffff;
+      cursor: pointer;
+      overflow: hidden;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--c) 82%, #ffffff) 0%, var(--c) 55%, color-mix(in srgb, var(--c) 80%, #000000) 100%);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.18),
+        0 4px 10px color-mix(in srgb, var(--c) 32%, transparent);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .v1b-btn::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 4px;
+      right: 4px;
+      height: 44%;
+      border-radius: 12px 12px 50% 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.04) 100%);
+      pointer-events: none;
+    }
+
+    .v1b-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+        0 7px 16px color-mix(in srgb, var(--c) 44%, transparent);
+    }
+
+    .v1b-btn:active,
+    .v1b-btn.active {
+      transform: translateY(1px) scale(0.96);
+      box-shadow:
+        0 0 0 2px #ffffff,
+        0 0 0 4px var(--c),
+        inset 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .v1b-btn .ico {
+      font-size: 15px;
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .v1b-btn span:last-child {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================================
+       VARIATION 1C: Compact Horizontal 3D Tile Bar
+       ========================================================= */
+    .v1c .hdr-inner {
+      min-height: 0;
+    }
+
+    .v1c .hdr-brand img {
+      height: 24px;
+    }
+
+    .v1c .hdr-brand small {
+      margin-top: 1px;
+      font-size: 9px;
+    }
+
+    .v1c .hdr-user {
+      width: 32px;
+      height: 32px;
+      font-size: 13px;
+    }
+
+    .v1c .hdr-fs {
+      padding: 5px 12px;
+    }
+
+    .v1c .hdr-nav {
+      gap: 7px;
+      padding: 5px 4px;
+    }
+
+    .v1c-btn {
+      position: relative;
+      flex: 0 0 auto;
+      height: 38px;
+      border: 0;
+      border-radius: 10px;
+      padding: 0 13px 0 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #ffffff;
+      cursor: pointer;
+      background: var(--c, #6C5CE7);
+      box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.4),
+        inset -2px -3px 5px rgba(0, 0, 0, 0.2),
+        0 2px 6px rgba(20, 20, 40, 0.16);
+      text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .v1c-btn .ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      background: rgba(0, 0, 0, 0.18);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+    }
+
+    .v1c-btn:hover {
+      transform: translateY(-1.5px);
+      filter: brightness(1.07);
+      box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.45),
+        inset -2px -3px 5px rgba(0, 0, 0, 0.18),
+        0 5px 12px rgba(20, 20, 40, 0.22);
+    }
+
+    .v1c-btn:active,
+    .v1c-btn.active {
+      transform: translateY(1px) scale(0.97);
+      filter: brightness(0.93);
+      box-shadow:
+        0 0 0 2px #ffffff,
+        0 0 0 4px #24233a,
+        inset 2px 3px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    @media (max-width: 960px) {
+      .hdr-inner {
+        flex-wrap: wrap;
+        padding: 10px 56px 10px 14px;
+        gap: 10px;
+      }
+
+      .hdr-brand {
+        border-right: 0;
+        padding-right: 0;
+      }
+
+      .hdr-actions {
+        border-left: 0;
+        padding-left: 0;
+      }
+
+      .hdr-nav {
+        order: 3;
+        flex: 1 0 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="showcase-wrap">
+
+    <!-- VARIATION 1A -->
+    <section class="variant-block">
+      <div class="variant-label">
+        <strong>Variation 1A — Mechanical Keycap 3D Push Bar</strong>
+        <span>Recessed key wells, beveled bottom edge that sinks on press, and active white LED dot</span>
+      </div>
+      <header class="hdr v1a">
+        <div class="hdr-inner">
+          <div class="hdr-brand">
+            <img src="WHITE-BACKGND.png" alt="Pay Kar">
+            <small>Cheque Management</small>
+          </div>
+          <nav class="hdr-nav" aria-label="Variation 1A navigation">
+            <span class="v1a-well"><button class="v1a-btn active" style="--c:#6C5CE7"><span
+                  class="ico">▦</span><span>Dashboard</span></button></span>
+            <span class="v1a-well"><button class="v1a-btn" style="--c:#159B62"><span
+                  class="ico">⬇</span><span>Received</span></button></span>
+            <span class="v1a-well"><button class="v1a-btn" style="--c:#2563EB"><span
+                  class="ico">⬆</span><span>Issued</span></button></span>
+            <span class="v1a-well"><button class="v1a-btn" style="--c:#0891B2"><span
+                  class="ico">⇢</span><span>Forwarded</span></button></span>
+            <span class="v1a-well"><button class="v1a-btn" style="--c:#D97706"><span
+                  class="ico">🔁</span><span>Replacement</span></button></span>
+            <span class="v1a-well"><button class="v1a-btn" style="--c:#DC2626"><span class="ico">!</span><span>Bounced /
+                  Return</span></button></span>
+            <span class="v1a-well"><button class="v1a-btn" style="--c:#4F46E5"><span
+                  class="ico">▤</span><span>Reports</span></button></span>
+            <span class="v1a-well"><button class="v1a-btn" style="--c:#475569"><span class="ico">⚙</span><span>Bank
+                  Settings</span></button></span>
+          </nav>
+          <div class="hdr-actions">
+            <button type="button" class="hdr-fs">⛶ Full Screen</button>
+            <div class="hdr-user">A</div>
+          </div>
+        </div>
+        <button type="button" class="hdr-close" aria-label="Close" title="Exit Full Screen / Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+    </section>
+
+    <!-- VARIATION 1B -->
+    <section class="variant-block">
+      <div class="variant-label">
+        <strong>Variation 1B — Glossy Gel 3D Push Bar</strong>
+        <span>Rich gradient shine, colored ambient shadow glow, and crisp color-matched active ring</span>
+      </div>
+      <header class="hdr v1b">
+        <div class="hdr-inner">
+          <div class="hdr-brand">
+            <img src="WHITE-BACKGND.png" alt="Pay Kar">
+            <small>Cheque Management</small>
+          </div>
+          <nav class="hdr-nav" aria-label="Variation 1B navigation">
+            <button class="v1b-btn active" style="--c:#6C5CE7"><span class="ico">▦</span><span>Dashboard</span></button>
+            <button class="v1b-btn" style="--c:#159B62"><span class="ico">⬇</span><span>Received</span></button>
+            <button class="v1b-btn" style="--c:#2563EB"><span class="ico">⬆</span><span>Issued</span></button>
+            <button class="v1b-btn" style="--c:#0891B2"><span class="ico">⇢</span><span>Forwarded</span></button>
+            <button class="v1b-btn" style="--c:#D97706"><span class="ico">🔁</span><span>Replacement</span></button>
+            <button class="v1b-btn" style="--c:#DC2626"><span class="ico">!</span><span>Bounced / Return</span></button>
+            <button class="v1b-btn" style="--c:#4F46E5"><span class="ico">▤</span><span>Reports</span></button>
+            <button class="v1b-btn" style="--c:#475569"><span class="ico">⚙</span><span>Bank Settings</span></button>
+          </nav>
+          <div class="hdr-actions">
+            <button type="button" class="hdr-fs">⛶ Full Screen</button>
+            <div class="hdr-user">A</div>
+          </div>
+        </div>
+        <button type="button" class="hdr-close" aria-label="Close" title="Exit Full Screen / Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+    </section>
+
+    <!-- VARIATION 1C -->
+    <section class="variant-block">
+      <div class="variant-label">
+        <strong>Variation 1C — Compact Horizontal 3D Tile Bar</strong>
+        <span>Sleek single-row 3D buttons with recessed icon badges for a lower-profile header</span>
+      </div>
+      <header class="hdr v1c">
+        <div class="hdr-inner">
+          <div class="hdr-brand">
+            <img src="WHITE-BACKGND.png" alt="Pay Kar">
+            <small style="margin-left: 3px;">Cheque Management</small>
+          </div>
+          <nav class="hdr-nav" aria-label="Variation 1C navigation">
+            <button class="v1c-btn active" style="--c:#6C5CE7"><span class="ico">▦</span><span>Dashboard</span></button>
+            <button class="v1c-btn" style="--c:#159B62"><span class="ico">⬇</span><span>Received</span></button>
+            <button class="v1c-btn" style="--c:#2563EB"><span class="ico">⬆</span><span>Issued</span></button>
+            <button class="v1c-btn" style="--c:#0891B2"><span class="ico">⇢</span><span>Forwarded</span></button>
+            <button class="v1c-btn" style="--c:#D97706"><span class="ico">🔁</span><span>Replacement</span></button>
+            <button class="v1c-btn" style="--c:#DC2626"><span class="ico">!</span><span>Bounced / Return</span></button>
+            <button class="v1c-btn" style="--c:#4F46E5"><span class="ico">▤</span><span>Reports</span></button>
+            <button class="v1c-btn" style="--c:#475569"><span class="ico">⚙</span><span>Bank Settings</span></button>
+          </nav>
+          <div class="hdr-actions">
+            <button type="button" class="hdr-fs">⛶ Full Screen</button>
+            <div class="hdr-user">A</div>
+          </div>
+        </div>
+        <button type="button" class="hdr-close" aria-label="Close" title="Exit Full Screen / Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+    </section>
+
+  </div>
+
+  <script>
+    let audioCtx = null;
+    function playClick() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.exponentialRampToValueAtTime(75, now + 0.03);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.035);
+      } catch (_) { }
+    }
+
+    document.querySelectorAll(".hdr-nav").forEach((nav) => {
+      nav.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        playClick();
+        nav.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    document.querySelectorAll(".hdr-fs").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => { });
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+    });
+
+    document.querySelectorAll(".hdr-close").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (document.fullscreenElement) document.exitFullscreen?.();
+      });
+    });
+  </script>
+</body>
+
+</html>

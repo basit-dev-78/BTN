@@ -1,0 +1,189 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, "Noto Sans", sans-serif;
+  font-size: 13px;
+  color: #262626;
+  background: #f3f4f6;
+}
+
+.office-hdr {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #d4d7dd;
+  padding: 0 14px 0 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.office-left {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.office-back {
+  width: 40px;
+  min-height: 44px;
+  margin-bottom: 0;
+  border: 0;
+  border-right: 1px solid #e2e5ee;
+  border-radius: 0;
+  background: #f8f9fc;
+  color: #44475a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  align-self: stretch;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.office-back:hover {
+  background: #eef1f7;
+  color: #1f2235;
+}
+
+.office-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4px 14px 4px 2px;
+  border-right: 1px solid #e6e8f0;
+  flex-shrink: 0;
+}
+
+.office-brand img {
+  height: 28px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.office-brand small {
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+  color: #6f7289;
+  line-height: 1.1;
+}
+
+.office-tabs {
+  display: flex;
+  align-items: flex-end;
+  padding-top: 6px;
+  gap: 4px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.office-tab {
+  position: relative;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid #eceef4;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: #ffffff;
+  color: #444444;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.office-tab:hover {
+  background: #f4f7fc;
+  border-color: #d6deed;
+  color: #111111;
+}
+
+.office-tab.active {
+  background: #2b579a;
+  border-color: #2b579a;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 -1px 8px rgba(43, 87, 154, 0.22);
+}
+
+.office-tab.active:hover {
+  background: #22467c;
+  border-color: #22467c;
+  color: #ffffff;
+}
+
+.office-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  flex-shrink: 0;
+}
+
+.office-icon-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #555555;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.office-icon-btn:hover {
+  background: #f0f2f6;
+  border-color: #d8dce4;
+  color: #1f1f1f;
+}
+
+.office-icon-btn.sq {
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+}
+
+.office-icon-btn.active {
+  background: #e8eef7;
+  border-color: #b7c8e4;
+  color: #2b579a;
+}
+
+@media (max-width: 760px) {
+  .office-hdr {
+    flex-wrap: wrap;
+    padding: 6px 10px 0 0;
+  }
+}
+
+@media print {
+  .office-hdr {
+    display: none !important;
+  }
+}

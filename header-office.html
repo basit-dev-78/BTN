@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay Kar | MS Word Style Header</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, "Noto Sans", sans-serif;
+      font-size: 13px;
+      color: #262626;
+      background: #f3f4f6;
+    }
+
+    .office-hdr {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid #d4d7dd;
+      padding: 0 14px 0 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .office-left {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .office-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 4px 14px 4px 2px;
+      border-right: 1px solid #e6e8f0;
+      flex-shrink: 0;
+    }
+
+    .office-brand small {
+      margin-top: 2px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.65px;
+      text-transform: uppercase;
+      color: #6f7289;
+      line-height: 1.1;
+    }
+
+    .office-back {
+      width: 40px;
+      min-height: 44px;
+      margin-bottom: 0;
+      border: 0;
+      border-right: 1px solid #e2e5ee;
+      border-radius: 0;
+      background: #f8f9fc;
+      color: #44475a;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      align-self: stretch;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .office-back:hover {
+      background: #eef1f7;
+      color: #1f2235;
+    }
+
+    .office-v5 .office-back,
+    .office-v6 .office-back {
+      width: 36px;
+      min-height: 38px;
+      height: 38px;
+      margin-bottom: 0;
+    }
+
+    .office-v5 .office-tabs,
+    .office-v6 .office-tabs {
+      padding-top: 0;
+    }
+
+    .office-brand img {
+      height: 28px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .office-tabs {
+      display: flex;
+      align-items: flex-end;
+      padding-top: 6px;
+      gap: 2px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .office-tab {
+      position: relative;
+      height: 38px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-bottom: 0;
+      border-radius: 2px 2px 0 0;
+      background: #ffffff;
+      color: #444444;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .office-tab:hover {
+      background: #f3f5f8;
+      color: #111111;
+    }
+
+    .office-tab.active {
+      background: #2b579a;
+      color: #ffffff;
+      border-color: #2b579a;
+      font-weight: 600;
+    }
+
+    .office-tab.active:hover {
+      background: #22467c;
+      border-color: #22467c;
+      color: #ffffff;
+    }
+
+    .office-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      flex-shrink: 0;
+    }
+
+    .office-icon-btn {
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: #555555;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .office-icon-btn:hover {
+      background: #f0f2f6;
+      border-color: #d8dce4;
+      color: #1f1f1f;
+    }
+
+    .office-icon-btn.sq {
+      width: 34px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .office-icon-btn.active {
+      background: #e8eef7;
+      border-color: #b7c8e4;
+      color: #2b579a;
+    }
+
+    @media (max-width: 760px) {
+      .office-hdr {
+        flex-wrap: wrap;
+        padding: 6px 10px 0;
+      }
+    }
+
+    /* Variation 2: Modern Office 365 Rounded Cell Tabs */
+    .office-v2 {
+      position: relative;
+      top: auto;
+      margin-top: 26px;
+    }
+
+    .office-v2 .office-tabs {
+      gap: 4px;
+    }
+
+    .office-v2 .office-tab {
+      height: 40px;
+      border-radius: 6px 6px 0 0;
+      border-color: #eceef4;
+      border-bottom: 0;
+      padding: 0 18px;
+      background: #ffffff;
+    }
+
+    .office-v2 .office-tab:hover {
+      background: #f4f7fc;
+      border-color: #d6deed;
+    }
+
+    .office-v2 .office-tab.active {
+      background: #2b579a;
+      border-color: #2b579a;
+      color: #ffffff;
+      box-shadow: 0 -1px 8px rgba(43, 87, 154, 0.22);
+    }
+
+    /* Variation 3: Excel-Style Emerald Grid Cell Tabs */
+    .office-v3 {
+      position: relative;
+      top: auto;
+      margin-top: 26px;
+    }
+
+    .office-v3 .office-tabs {
+      gap: 0;
+      border-left: 1px solid #e2e6ee;
+    }
+
+    .office-v3 .office-tab {
+      height: 40px;
+      border-radius: 0;
+      border-top: 1px solid #e2e6ee;
+      border-right: 1px solid #e2e6ee;
+      border-left: 0;
+      border-bottom: 0;
+      background: #ffffff;
+      padding: 0 18px;
+    }
+
+    .office-v3 .office-tab:hover {
+      background: #f1f8f4;
+      color: #217346;
+    }
+
+    .office-v3 .office-tab.active {
+      background: #217346;
+      border-color: #217346;
+      color: #ffffff;
+    }
+
+    .office-v3 .office-icon-btn.active {
+      background: #e8f4ed;
+      border-color: #a9d5bc;
+      color: #217346;
+    }
+
+    /* Variation 4: Pay Kar Brand Purple Office Ribbon */
+    .office-v4 {
+      position: relative;
+      top: auto;
+      margin-top: 26px;
+    }
+
+    .office-v4 .office-tabs {
+      gap: 4px;
+    }
+
+    .office-v4 .office-tab {
+      height: 40px;
+      border-radius: 5px 5px 0 0;
+      border-top: 2px solid transparent;
+      background: #ffffff;
+      padding: 0 18px;
+    }
+
+    .office-v4 .office-tab:hover {
+      background: #f6f5ff;
+      border-top-color: #a29bfe;
+      color: #5649c0;
+    }
+
+    .office-v4 .office-tab.active {
+      background: #6C5CE7;
+      border-color: #6C5CE7;
+      color: #ffffff;
+      box-shadow: 0 -2px 10px rgba(108, 92, 231, 0.2);
+    }
+
+    .office-v4 .office-icon-btn.active {
+      background: #f0eeff;
+      border-color: #c7c1fb;
+      color: #6C5CE7;
+    }
+
+    /* Variation 5: Exact MS Word Ultra-Slim (28px height, animated underline) */
+    .office-v5 {
+      position: relative;
+      top: auto;
+      margin-top: 26px;
+      padding: 0 12px 0 0;
+      min-height: 38px;
+      align-items: center;
+      border-bottom: 1px solid #e1e3e8;
+    }
+
+    .office-v5 .office-left {
+      align-items: center;
+      gap: 10px;
+    }
+
+    .office-v5 .office-brand {
+      padding: 2px 12px 2px 0;
+    }
+
+    .office-v5 .office-brand img {
+      height: 20px;
+    }
+
+    .office-v5 .office-brand small {
+      margin-top: 1px;
+      font-size: 8.5px;
+    }
+
+    .office-v5 .office-tabs {
+      align-items: center;
+      gap: 2px;
+    }
+
+    .office-v5 .office-tab {
+      position: relative;
+      height: 38px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 400;
+      color: #323130;
+      transition: color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .office-v5 .office-tab::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 2px 2px 0 0;
+      background: #2b579a;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .office-v5 .office-tab:hover {
+      background: #f3f2f1;
+      color: #201f1e;
+    }
+
+    .office-v5 .office-tab.active {
+      background: transparent;
+      color: #2b579a;
+      font-weight: 600;
+    }
+
+    .office-v5 .office-tab.active::after {
+      transform: scaleX(1);
+    }
+
+    .office-v5 .office-right {
+      padding: 0;
+      gap: 6px;
+    }
+
+    .office-v5 .office-icon-btn {
+      height: 28px;
+      font-size: 12px;
+      padding: 0 9px;
+    }
+
+    .office-v5 .office-icon-btn.sq {
+      width: 30px;
+      padding: 0;
+    }
+
+    /* Variation 6: Exact MS Word Ultra-Slim Cell Fill (38px height, smooth transition) */
+    .office-v6 {
+      position: relative;
+      top: auto;
+      margin-top: 26px;
+      padding: 0 12px 0 0;
+      min-height: 38px;
+      align-items: center;
+      border-bottom: 1px solid #d9dce3;
+    }
+
+    .office-v6 .office-left {
+      align-items: center;
+      gap: 10px;
+    }
+
+    .office-v6 .office-brand {
+      padding: 2px 12px 2px 0;
+    }
+
+    .office-v6 .office-brand img {
+      height: 20px;
+    }
+
+    .office-v6 .office-brand small {
+      margin-top: 1px;
+      font-size: 8.5px;
+    }
+
+    .office-v6 .office-tabs {
+      align-items: center;
+      gap: 2px;
+    }
+
+    .office-v6 .office-tab {
+      position: relative;
+      height: 38px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 3px 3px 0 0;
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      color: #323130;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+    }
+
+    .office-v6 .office-tab:hover {
+      background: #eff3fa;
+      color: #2b579a;
+    }
+
+    .office-v6 .office-tab.active {
+      background: #2b579a;
+      color: #ffffff;
+      font-weight: 600;
+      animation: wordTabPop 0.22s ease;
+    }
+
+    @keyframes wordTabPop {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.85;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .office-v6 .office-right {
+      padding: 0;
+      gap: 6px;
+    }
+
+    .office-v6 .office-icon-btn {
+      height: 28px;
+      font-size: 12px;
+      padding: 0 9px;
+    }
+
+    .office-v6 .office-icon-btn.sq {
+      width: 30px;
+      padding: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="office-hdr">
+    <div class="office-left">
+      <button type="button" class="office-back" onclick="history.back()" title="Back" aria-label="Back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div class="office-brand">
+        <img src="WHITE-BACKGND.png" alt="Pay Kar">
+        <small>Cheque Management</small>
+      </div>
+      <nav class="office-tabs" aria-label="Main navigation">
+        <button class="office-tab active" data-view="dashboard">Dashboard</button>
+        <button class="office-tab" data-view="received">Received</button>
+        <button class="office-tab" data-view="issued">Issued</button>
+        <button class="office-tab" data-view="forwarded">Forwarded</button>
+        <button class="office-tab" data-view="replacement">Replacement</button>
+        <button class="office-tab" data-view="bounced">Bounced / Return</button>
+        <button class="office-tab" data-view="reports">Reports</button>
+      </nav>
+    </div>
+
+    <div class="office-right">
+      <button type="button" class="office-icon-btn" id="officeFsBtn" title="Toggle Full Screen (F11)">⛶ Full
+        Screen</button>
+      <button type="button" class="office-icon-btn sq" data-view="settings" title="Bank Settings"
+        aria-label="Bank Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Variation 2: Modern Office 365 Rounded Cell Tabs -->
+  <header class="office-hdr office-v2">
+    <div class="office-left">
+      <button type="button" class="office-back" onclick="history.back()" title="Back" aria-label="Back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div class="office-brand">
+        <img src="WHITE-BACKGND.png" alt="Pay Kar">
+        <small>Cheque Management</small>
+      </div>
+      <nav class="office-tabs" aria-label="Office 365 navigation">
+        <button class="office-tab active" data-view="dashboard">Dashboard</button>
+        <button class="office-tab" data-view="received">Received</button>
+        <button class="office-tab" data-view="issued">Issued</button>
+        <button class="office-tab" data-view="forwarded">Forwarded</button>
+        <button class="office-tab" data-view="replacement">Replacement</button>
+        <button class="office-tab" data-view="bounced">Bounced / Return</button>
+        <button class="office-tab" data-view="reports">Reports</button>
+      </nav>
+    </div>
+
+    <div class="office-right">
+      <button type="button" class="office-icon-btn office-fs-btn" title="Toggle Full Screen (F11)">⛶ Full
+        Screen</button>
+      <button type="button" class="office-icon-btn sq" data-view="settings" title="Bank Settings"
+        aria-label="Bank Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Variation 3: Excel-Style Emerald Grid Cell Tabs -->
+  <header class="office-hdr office-v3">
+    <div class="office-left">
+      <button type="button" class="office-back" onclick="history.back()" title="Back" aria-label="Back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div class="office-brand">
+        <img src="WHITE-BACKGND.png" alt="Pay Kar">
+        <small>Cheque Management</small>
+      </div>
+      <nav class="office-tabs" aria-label="Grid cell navigation">
+        <button class="office-tab active" data-view="dashboard">Dashboard</button>
+        <button class="office-tab" data-view="received">Received</button>
+        <button class="office-tab" data-view="issued">Issued</button>
+        <button class="office-tab" data-view="forwarded">Forwarded</button>
+        <button class="office-tab" data-view="replacement">Replacement</button>
+        <button class="office-tab" data-view="bounced">Bounced / Return</button>
+        <button class="office-tab" data-view="reports">Reports</button>
+      </nav>
+    </div>
+
+    <div class="office-right">
+      <button type="button" class="office-icon-btn office-fs-btn" title="Toggle Full Screen (F11)">⛶ Full
+        Screen</button>
+      <button type="button" class="office-icon-btn sq" data-view="settings" title="Bank Settings"
+        aria-label="Bank Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Variation 4: Pay Kar Brand Purple Office Ribbon -->
+  <header class="office-hdr office-v4">
+    <div class="office-left">
+      <button type="button" class="office-back" onclick="history.back()" title="Back" aria-label="Back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div class="office-brand">
+        <img src="WHITE-BACKGND.png" alt="Pay Kar">
+        <small>Cheque Management</small>
+      </div>
+      <nav class="office-tabs" aria-label="Brand purple navigation">
+        <button class="office-tab active" data-view="dashboard">Dashboard</button>
+        <button class="office-tab" data-view="received">Received</button>
+        <button class="office-tab" data-view="issued">Issued</button>
+        <button class="office-tab" data-view="forwarded">Forwarded</button>
+        <button class="office-tab" data-view="replacement">Replacement</button>
+        <button class="office-tab" data-view="bounced">Bounced / Return</button>
+        <button class="office-tab" data-view="reports">Reports</button>
+      </nav>
+    </div>
+
+    <div class="office-right">
+      <button type="button" class="office-icon-btn office-fs-btn" title="Toggle Full Screen (F11)">⛶ Full
+        Screen</button>
+      <button type="button" class="office-icon-btn sq" data-view="settings" title="Bank Settings"
+        aria-label="Bank Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Variation 5: Exact MS Word Ultra-Slim (28px, Animated Underline) -->
+  <header class="office-hdr office-v5">
+    <div class="office-left">
+      <button type="button" class="office-back" onclick="history.back()" title="Back" aria-label="Back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div class="office-brand">
+        <img src="WHITE-BACKGND.png" alt="Pay Kar">
+        <small>Cheque Management</small>
+      </div>
+      <nav class="office-tabs" aria-label="MS Word ultra-slim navigation">
+        <button class="office-tab active" data-view="dashboard">Dashboard</button>
+        <button class="office-tab" data-view="received">Received</button>
+        <button class="office-tab" data-view="issued">Issued</button>
+        <button class="office-tab" data-view="forwarded">Forwarded</button>
+        <button class="office-tab" data-view="replacement">Replacement</button>
+        <button class="office-tab" data-view="bounced">Bounced / Return</button>
+        <button class="office-tab" data-view="reports">Reports</button>
+      </nav>
+    </div>
+    <div class="office-right">
+      <button type="button" class="office-icon-btn office-fs-btn" title="Toggle Full Screen (F11)">⛶ Full
+        Screen</button>
+      <button type="button" class="office-icon-btn sq" data-view="settings" title="Bank Settings"
+        aria-label="Bank Settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Variation 6: Exact MS Word Ultra-Slim Cell Fill (28px, Smooth Pop Animation) -->
+  <header class="office-hdr office-v6">
+    <div class="office-left">
+      <button type="button" class="office-back" onclick="history.back()" title="Back" aria-label="Back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div class="office-brand">
+        <img src="WHITE-BACKGND.png" alt="Pay Kar">
+        <small>Cheque Management</small>
+      </div>
+      <nav class="office-tabs" aria-label="MS Word ultra-slim cell navigation">
+        <button class="office-tab active" data-view="dashboard">Dashboard</button>
+        <button class="office-tab" data-view="received">Received</button>
+        <button class="office-tab" data-view="issued">Issued</button>
+        <button class="office-tab" data-view="forwarded">Forwarded</button>
+        <button class="office-tab" data-view="replacement">Replacement</button>
+        <button class="office-tab" data-view="bounced">Bounced / Return</button>
+        <button class="office-tab" data-view="reports">Reports</button>
+      </nav>
+    </div>
+    <div class="office-right">
+      <button type="button" class="office-icon-btn office-fs-btn" title="Toggle Full Screen (F11)">⛶ Full
+        Screen</button>
+      <button type="button" class="office-icon-btn sq" data-view="settings" title="Bank Settings"
+        aria-label="Bank Settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <script>
+    document.querySelectorAll(".office-hdr").forEach((hdr) => {
+      const items = hdr.querySelectorAll(".office-tab, .office-icon-btn[data-view]");
+      items.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          items.forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+    });
+
+    const fsButtons = document.querySelectorAll("#officeFsBtn, .office-fs-btn");
+    fsButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => { });
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+    });
+    document.addEventListener("fullscreenchange", () => {
+      const label = document.fullscreenElement ? "✕ Exit Full" : "⛶ Full Screen";
+      fsButtons.forEach((b) => { b.textContent = label; });
+    });
+  </script>
+</body>
+
+</html>

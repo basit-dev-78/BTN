@@ -152,7 +152,7 @@
       margin-left: 245px;
       width: calc(100% - 245px);
       padding: 24px 30px 50px;
-      max-width: 1600px
+      max-width: none
     }
 
     .topbar {
@@ -828,217 +828,11 @@
       min-height: 100vh
     }
 
-    .app-header {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 241, 247, 0.96) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid #dfe0ec;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .app-header-top {
-      max-width: 1600px;
-      margin: auto;
-      padding: 10px 26px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      flex-shrink: 0;
-      padding: 0 18px 0 0;
-      border: 0;
-      border-right: 1px solid #e0e1ec
-    }
-
-    .top-actions {
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-      padding-left: 16px;
-      border-left: 1px solid #e0e1ec
-    }
-
-    .app-header .pill {
-      background: #ffffff;
-      border: 1px solid #e1e2ee;
-      box-shadow: 0 2px 6px rgba(36, 35, 58, 0.04);
-      padding: 8px 13px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #4f5066
-    }
-
-    .app-header .lang-toggle {
-      background: #ffffff;
-      border: 1px solid #e1e2ee;
-      box-shadow: 0 2px 6px rgba(36, 35, 58, 0.04);
-      padding: 8px 13px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #4f5066;
-      transition: border-color 180ms ease, color 180ms ease, transform 180ms ease
-    }
-
-    .app-header .lang-toggle:hover {
-      border-color: #c8c6e8;
-      color: var(--purple-dark);
-      transform: translateY(-1px)
-    }
-
-    .app-header .user {
-      width: 38px;
-      height: 38px;
-      background: linear-gradient(135deg, #fff2e2 0%, #ffe0bd 100%);
-      border: 1.5px solid #f5cba0;
-      box-shadow: 0 2px 8px rgba(164, 91, 16, 0.14);
-      color: #9a520a;
-      font-size: 14px
-    }
-
-    .brand .brand-logo {
-      height: 34px;
-      width: auto;
-      display: block;
-      object-fit: contain
-    }
-
-    .brand strong {
-      font-size: 18px
-    }
-
-    .brand small {
-      font-weight: 700;
-      letter-spacing: 0.55px;
-      text-transform: uppercase;
-      color: #77788e
-    }
-
-    .nav-top {
-      flex: 1 1 auto;
-      min-width: 0;
-      margin: 0;
-      padding: 6px 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      overflow-x: auto;
-    }
-
-    .nav-top::-webkit-scrollbar {
-      display: none
-    }
-
-    .nav-top .push-wrap {
-      position: relative;
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 84px;
-      height: 50px;
-      border-radius: 12px;
-      background-color: transparent;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0);
-      transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1)
-    }
-
-    .nav-top .push-wrap:hover {
-      background-color: #ff6b00;
-      box-shadow: inset 0 0 0 2.5px #252525, inset 2px 3px 6px rgba(140, 45, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.18)
-    }
-
-    .nav-top .push-wrap:has(.push-btn.is-pressed),
-    .nav-top .push-wrap:has(.push-btn:active),
-    .nav-top .push-wrap:has(.push-btn.active) {
-      background-color: #e65c00;
-      box-shadow: inset 0 0 0 3px #1f1f1f, inset 3px 4px 8px rgba(120, 38, 0, 0.6), 0 2px 5px rgba(0, 0, 0, 0.22);
-      transition-duration: 220ms
-    }
-
-    .nav-top button.push-btn {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 7px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      color: #2c2c2c;
-      outline: none;
-      -webkit-tap-highlight-color: transparent;
-      background: radial-gradient(115% 95% at 32% 24%, rgba(255, 255, 255, 0.72) 0%, rgba(242, 242, 242, 0.35) 38%, rgba(218, 218, 218, 0.2) 72%, rgba(175, 175, 175, 0.35) 100%), linear-gradient(162deg, #efefef 0%, #e8e8e8 48%, #dadada 80%, #c9c9c9 100%);
-      box-shadow: inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.96), inset 4px 5px 10px rgba(255, 255, 255, 0.7), inset -3px -5px 9px rgba(0, 0, 0, 0.16), inset -1px -1.5px 2px rgba(0, 0, 0, 0.28), 1.5px 2px 2.5px -1px rgba(0, 0, 0, 0.52), 2px 5px 8px -2px rgba(0, 0, 0, 0.22), 3px 9px 14px -3px rgba(0, 0, 0, 0.18);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.7s ease
-    }
-
-    .nav-top button.push-btn::before {
-      content: "";
-      position: absolute;
-      inset: 1.5px;
-      border-radius: inherit;
-      pointer-events: none;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 36%, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 0.08) 100%);
-      transition: opacity 0.7s ease
-    }
-
-    .nav-top button.push-btn .ico {
-      font-size: 16px;
-      line-height: 1;
-      width: auto
-    }
-
-    .nav-top .push-wrap:hover button.push-btn {
-      transform: translate(0.5px, 1px) scale(0.94, 0.91);
-      background: radial-gradient(90% 82% at 50% 50%, #d7d7d7 0%, #dadada 62%, #e1e1e1 78%, #c2c2c2 92%, #9a9a9a 100%);
-      box-shadow: inset 2px 4px 8px rgba(0, 0, 0, 0.24), inset -2px -3px 7px rgba(0, 0, 0, 0.18), inset 0 0 4px rgba(0, 0, 0, 0.1), 0 0 4px 1px rgba(180, 70, 0, 0.35);
-      color: #2c2c2c;
-      text-shadow: none
-    }
-
-    .nav-top .push-wrap:hover button.push-btn::before {
-      opacity: 0
-    }
-
-    .nav-top .push-wrap:hover button.push-btn.is-pressed,
-    .nav-top .push-wrap:hover button.push-btn:active,
-    .nav-top button.push-btn.is-pressed,
-    .nav-top button.push-btn:active,
-    .nav-top button.push-btn.active {
-      transform: translate(1.5px, 2px) scale(0.89, 0.85);
-      background: radial-gradient(86% 78% at 50% 52%, #d2d2d2 0%, #d6d6d6 58%, #e2e2e2 76%, #bcbcbc 91%, #888888 100%);
-      box-shadow: inset 3px 6px 12px rgba(0, 0, 0, 0.34), inset -2px -4px 9px rgba(0, 0, 0, 0.24), inset 0 0 6px rgba(0, 0, 0, 0.18), 0 0 6px 2px rgba(150, 55, 0, 0.48);
-      color: #2c2c2c;
-      text-shadow: none;
-      transition-duration: 220ms
-    }
-
-    .nav-top button.push-btn.is-pressed::before,
-    .nav-top button.push-btn:active::before,
-    .nav-top button.push-btn.active::before {
-      opacity: 0
-    }
-
     .main {
-      margin: 0 auto;
+      margin: 0;
       width: 100%;
       padding: 24px 30px 50px;
-      max-width: 1600px
+      max-width: none
     }
 
     .topbar {
@@ -1046,44 +840,6 @@
     }
 
     @media(max-width:760px) {
-      .app-header-top {
-        flex-wrap: wrap;
-        padding: 10px 14px;
-        gap: 8px
-      }
-
-      .brand {
-        border-right: 0;
-        padding-right: 0
-      }
-
-      .top-actions {
-        border-left: 0;
-        padding-left: 0
-      }
-
-      .app-header-top .pill {
-        display: none
-      }
-
-      .nav-top {
-        order: 3;
-        flex: 1 0 100%;
-        justify-content: flex-start;
-        padding: 6px 2px 10px;
-        gap: 8px
-      }
-
-      .nav-top .push-wrap {
-        min-width: 78px;
-        height: 48px
-      }
-
-      .nav-top button.push-btn {
-        padding: 6px 9px;
-        font-size: 10px
-      }
-
       .main {
         margin: 0;
         width: 100%;
@@ -1202,6 +958,7 @@
     @media print {
 
       .app-header,
+      .office-hdr,
       .topbar,
       .page-actions,
       .btn,
@@ -1221,39 +978,214 @@
         box-shadow: none
       }
     }
+
+    /* Office Header (Self-contained) */
+    .office-hdr {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid #d4d7dd;
+      padding: 0 14px 0 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .office-left {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .office-back {
+      width: 40px;
+      min-height: 44px;
+      margin-bottom: 0;
+      border: 0;
+      border-right: 1px solid #e2e5ee;
+      border-radius: 0;
+      background: #f8f9fc;
+      color: #44475a;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      align-self: stretch;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .office-back:hover {
+      background: #eef1f7;
+      color: #1f2235;
+    }
+
+    .office-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 4px 14px 4px 2px;
+      border-right: 1px solid #e6e8f0;
+      flex-shrink: 0;
+    }
+
+    .office-brand img {
+      height: 28px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .office-brand small {
+      margin-top: 2px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.65px;
+      text-transform: uppercase;
+      color: #6f7289;
+      line-height: 1.1;
+    }
+
+    .office-tabs {
+      display: flex;
+      align-items: flex-end;
+      padding-top: 6px;
+      gap: 4px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .office-tab {
+      position: relative;
+      height: 40px;
+      padding: 0 18px;
+      border: 1px solid #eceef4;
+      border-bottom: 0;
+      border-radius: 6px 6px 0 0;
+      background: #ffffff;
+      color: #444444;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .office-tab:hover {
+      background: #f4f7fc;
+      border-color: #d6deed;
+      color: #111111;
+    }
+
+    .office-tab.active {
+      background: #2b579a;
+      border-color: #2b579a;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 -1px 8px rgba(43, 87, 154, 0.22);
+    }
+
+    .office-tab.active:hover {
+      background: #22467c;
+      border-color: #22467c;
+      color: #ffffff;
+    }
+
+    .office-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      flex-shrink: 0;
+    }
+
+    .office-icon-btn {
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: #555555;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .office-icon-btn:hover {
+      background: #f0f2f6;
+      border-color: #d8dce4;
+      color: #1f1f1f;
+    }
+
+    .office-icon-btn.sq {
+      width: 34px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .office-icon-btn.active {
+      background: #e8eef7;
+      border-color: #b7c8e4;
+      color: #2b579a;
+    }
+
+    @media (max-width: 760px) {
+      .office-hdr {
+        flex-wrap: wrap;
+        padding: 6px 10px 0 0;
+      }
+    }
   </style>
 </head>
 
 <body>
   <div class="app">
-    <header class="app-header">
-      <div class="app-header-top">
-        <div class="brand">
-          <img class="brand-logo" src="WHITE-BACKGND.png" alt="Pay Kar">
-          <small>Cheque Management</small>
+    <header class="office-hdr office-v2">
+      <div class="office-left">
+        <button type="button" class="office-back" onclick="history.back()" title="Back" aria-label="Back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="office-brand">
+          <img src="WHITE-BACKGND.png" alt="Pay Kar">
+          <small style="margin-left: 4px;">Cheque Management</small>
         </div>
-        <nav class="nav nav-top" aria-label="Main navigation">
-          <span class="push-wrap"><button class="push-btn active" data-view="dashboard"><span
-                class="ico">▦</span><span>Dashboard</span></button></span>
-          <span class="push-wrap"><button class="push-btn" data-view="received"><span
-                class="ico">⬇</span><span>Received</span></button></span>
-          <span class="push-wrap"><button class="push-btn" data-view="issued"><span
-                class="ico">⬆</span><span>Issued</span></button></span>
-          <span class="push-wrap"><button class="push-btn" data-view="forwarded"><span
-                class="ico">⇢</span><span>Forwarded</span></button></span>
-          <span class="push-wrap"><button class="push-btn" data-view="replacement"><span
-                class="ico">🔁</span><span>Replacement</span></button></span>
-          <span class="push-wrap"><button class="push-btn" data-view="bounced"><span class="ico">!</span><span>Bounced /
-                Return</span></button></span>
-          <span class="push-wrap"><button class="push-btn" data-view="reports"><span
-                class="ico">▤</span><span>Reports</span></button></span>
-          <span class="push-wrap"><button class="push-btn" data-view="settings"><span class="ico">⚙</span><span>Bank
-                Settings</span></button></span>
+        <nav class="office-tabs" aria-label="Main navigation">
+          <button class="office-tab active" data-view="dashboard">Dashboard</button>
+          <button class="office-tab" data-view="received">Received</button>
+          <button class="office-tab" data-view="issued">Issued</button>
+          <button class="office-tab" data-view="forwarded">Forwarded</button>
+          <button class="office-tab" data-view="replacement">Replacement</button>
+          <button class="office-tab" data-view="bounced">Bounced / Return</button>
+          <button class="office-tab" data-view="reports">Reports</button>
         </nav>
-        <div class="top-actions"><span class="pill">🏢 Demo Company · Karachi</span><button class="lang-toggle"
-            id="langBtn">EN / اردو</button>
-          <div class="user">A</div>
-        </div>
+      </div>
+
+      <div class="office-right">
+        <button type="button" class="office-icon-btn office-fs-btn" title="Toggle Full Screen (F11)">⛶ Full
+          Screen</button>
+        <button type="button" class="office-icon-btn sq" data-view="settings" title="Bank Settings"
+          aria-label="Bank Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
+          </svg>
+        </button>
       </div>
     </header>
     <main class="main">
@@ -1623,12 +1555,38 @@
     function showView(name) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + name).classList.add("active");
-      document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      document.querySelectorAll(".nav button, .office-tab, .office-icon-btn[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === name));
       document.getElementById("pageHeading").textContent = titles[name][0];
       document.getElementById("pageSub").textContent = titles[name][1];
       renderTables();
     }
-    document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+    (() => {
+      const hdr = document.querySelector(".office-hdr");
+      if (!hdr) return;
+      const items = hdr.querySelectorAll(".office-tab, .office-icon-btn[data-view]");
+      items.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.view) showView(btn.dataset.view);
+        });
+      });
+
+      const fsBtn = hdr.querySelector(".office-fs-btn");
+      if (fsBtn) {
+        const updateFsLabel = () => {
+          fsBtn.textContent = document.fullscreenElement ? "✕ Exit Full" : "⛶ Full Screen";
+        };
+        fsBtn.addEventListener("click", () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.().catch(() => {
+              toast("Press F11 to toggle full screen in Chrome.");
+            });
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+        document.addEventListener("fullscreenchange", updateFsLabel);
+      }
+    })();
     function money(n) { return "Rs " + Number(n || 0).toLocaleString("en-PK") }
     function badge(s) { let c = ["Cleared", "Confirmed"].includes(s) ? "s-green" : ["Pending", "Forwarded", "Issued", "Replacement Pending", "In Hand"].includes(s) ? "s-amber" : ["Bounced", "Returned"].includes(s) ? "s-red" : ["Received"].includes(s) ? "s-blue" : "s-gray"; return `<span class="status ${c}">${s}</span>` }
     function renderTables() {
@@ -1725,32 +1683,12 @@
       const csv = rows.map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(",")).join("\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "pay-kar-cheque-report.csv"; a.click(); URL.revokeObjectURL(a.href);
     }
-    document.getElementById("langBtn").onclick = () => toast("Roman Urdu and English labels are shown together for easy use.");
+    const langBtn = document.getElementById("langBtn");
+    if (langBtn) langBtn.onclick = () => toast("Roman Urdu and English labels are shown together for easy use.");
     // Restore modal button defaults each time a form opens.
     const originalOpenForm = openForm;
     openForm = function (type) { document.getElementById("saveBtn").style.display = "inline-flex"; document.querySelector(".modal-foot .btn-outline").textContent = "Cancel"; originalOpenForm(type) };
     renderTables();
-    (() => {
-      let audioCtx = null;
-      function playClick(isDown) {
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-          if (!audioCtx) audioCtx = new AC(); if (audioCtx.state === "suspended") audioCtx.resume();
-          const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.type = "triangle"; osc.frequency.setValueAtTime(isDown ? 190 : 250, now);
-          osc.frequency.exponentialRampToValueAtTime(isDown ? 65 : 95, now + 0.03);
-          gain.gain.setValueAtTime(isDown ? 0.07 : 0.04, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
-          osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.035);
-        } catch (_) { }
-      }
-      document.querySelectorAll(".nav-top .push-btn").forEach(btn => {
-        const down = () => { if (!btn.classList.contains("is-pressed")) { btn.classList.add("is-pressed"); playClick(true); } };
-        const up = () => { if (btn.classList.contains("is-pressed")) { btn.classList.remove("is-pressed"); playClick(false); } };
-        btn.addEventListener("pointerdown", e => { if (e.button === 0 || e.pointerType !== "mouse") down(); });
-        btn.addEventListener("pointerup", up); btn.addEventListener("pointercancel", up); btn.addEventListener("blur", up);
-      });
-    })();
   </script>
 </body>
 

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay Kar | Compact Horizontal 3D Tile Bar</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, "Noto Sans", sans-serif;
+      font-size: 15px;
+      color: #24233A;
+      background: #f2f4f9;
+    }
+
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 100%;
+      background: #ffffff;
+      border-top: 1px solid #e8eaf2;
+      border-bottom: 1px solid #e2e5ef;
+      box-shadow: 0 4px 18px rgba(24, 26, 48, 0.05);
+    }
+
+    .hdr-inner {
+      width: 100%;
+      min-height: 0;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hdr-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+      padding: 0 12px 0 0;
+      border-right: 1px solid #e6e8f0;
+    }
+
+    .hdr-back {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #dfe2ee;
+      border-radius: 9px;
+      background: #f8f9fc;
+      color: #3f4258;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .hdr-back:hover {
+      background: #eef1f8;
+      border-color: #cfd4e6;
+      color: #1f2235;
+    }
+
+    .hdr-brand img {
+      height: 24px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .hdr-brand small {
+      margin-top: 1px;
+      margin-left: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #6f7289;
+    }
+
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      padding-left: 10px;
+      border-left: 1px solid #e6e8f0;
+    }
+
+    .hdr-fs {
+      background: #f8f9fc;
+      border: 1px solid #dfe2ee;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #3f4258;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .hdr-fs:hover {
+      background: #eef1f8;
+      border-color: #cfd4e6;
+    }
+
+    .hdr-nav {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 5px 4px;
+    }
+
+    .v1c-btn {
+      position: relative;
+      flex: 0 0 auto;
+      height: 38px;
+      border: 0;
+      border-radius: 10px;
+      padding: 0 10px 0 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #ffffff;
+      cursor: pointer;
+      background: var(--c, #6C5CE7);
+      box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.4),
+        inset -2px -3px 5px rgba(0, 0, 0, 0.2),
+        0 2px 6px rgba(20, 20, 40, 0.16);
+      text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .v1c-btn .ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.18);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+    }
+
+    .v1c-btn:hover {
+      transform: translateY(-1.5px);
+      filter: brightness(1.07);
+      box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.45),
+        inset -2px -3px 5px rgba(0, 0, 0, 0.18),
+        0 5px 12px rgba(20, 20, 40, 0.22);
+    }
+
+    .v1c-btn:active,
+    .v1c-btn.active {
+      transform: translateY(1px) scale(0.97);
+      filter: brightness(0.93);
+      box-shadow:
+        0 0 0 2px #ffffff,
+        0 0 0 4px #24233a,
+        inset 2px 3px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    @media (max-width: 960px) {
+      .hdr-inner {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 10px;
+      }
+
+      .hdr-brand {
+        border-right: 0;
+        padding-right: 0;
+      }
+
+      .hdr-actions {
+        border-left: 0;
+        padding-left: 0;
+      }
+
+      .hdr-nav {
+        order: 3;
+        flex: 1 0 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    /* Second Version: All Navigation Buttons Equal Size */
+    .hdr-equal {
+      position: relative;
+      top: auto;
+      margin-top: 28px;
+    }
+
+    .hdr-equal .hdr-nav {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 5px;
+      padding: 5px 4px;
+    }
+
+    .hdr-equal .v1c-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 0 8px 0 6px;
+      gap: 5px;
+      font-size: 11px;
+    }
+
+    .hdr-equal .v1c-btn .ico {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      font-size: 11.5px;
+    }
+
+    .hdr-equal .v1c-btn span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 1120px) {
+      .hdr-equal .hdr-nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hdr-equal .hdr-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Third Version: 7 Equal Nav Buttons + Separate Square Icon-Only Settings Button */
+    .hdr-v3-split {
+      position: relative;
+      top: auto;
+      margin-top: 28px;
+    }
+
+    .hdr-v3-split .hdr-nav {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      padding: 5px 4px;
+    }
+
+    .hdr-v3-split .v1c-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 0 10px 0 7px;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+
+    .hdr-v3-split .v1c-btn .ico {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+
+    .hdr-v3-split .v1c-btn span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hdr-settings-sq {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid #dfe2ee;
+      background: #f8f9fc;
+      color: #475569;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .hdr-settings-sq:hover {
+      background: #eef1f8;
+      border-color: #cfd4e6;
+      color: #1f2235;
+    }
+
+    .hdr-settings-sq.active {
+      background: #475569;
+      border-color: #475569;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(71, 85, 105, 0.28);
+    }
+
+    @media (max-width: 1020px) {
+      .hdr-v3-split .hdr-nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hdr-v3-split .hdr-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Fourth Version: First Version Natural-Width Nav + Separate Square Settings Button */
+    .hdr-v4-split {
+      position: relative;
+      top: auto;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hdr v1c">
+    <div class="hdr-inner">
+      <button type="button" class="hdr-back" onclick="history.back()" title="Back" aria-label="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div class="hdr-brand">
+        <img src="WHITE-BACKGND.png" alt="Pay Kar">
+        <small>Cheque Management</small>
+      </div>
+      <nav class="hdr-nav" aria-label="Main navigation">
+        <button class="v1c-btn active" style="--c:#6C5CE7"><span class="ico">▦</span><span>Dashboard</span></button>
+        <button class="v1c-btn" style="--c:#159B62"><span class="ico">⬇</span><span>Received</span></button>
+        <button class="v1c-btn" style="--c:#2563EB"><span class="ico">⬆</span><span>Issued</span></button>
+        <button class="v1c-btn" style="--c:#0891B2"><span class="ico">⇢</span><span>Forwarded</span></button>
+        <button class="v1c-btn" style="--c:#D97706"><span class="ico">🔁</span><span>Replacement</span></button>
+        <button class="v1c-btn" style="--c:#DC2626"><span class="ico">!</span><span>Bounced / Return</span></button>
+        <button class="v1c-btn" style="--c:#4F46E5"><span class="ico">▤</span><span>Reports</span></button>
+        <button class="v1c-btn" style="--c:#475569"><span class="ico">⚙</span><span>Bank Settings</span></button>
+      </nav>
+      <div class="hdr-actions">
+        <button type="button" class="hdr-fs">⛶ Full Screen</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Second Version: All Buttons Same Size -->
+  <header class="hdr v1c hdr-equal">
+    <div class="hdr-inner">
+      <button type="button" class="hdr-back" onclick="history.back()" title="Back" aria-label="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div class="hdr-brand">
+        <img src="WHITE-BACKGND.png" alt="Pay Kar">
+        <small>Cheque Management</small>
+      </div>
+      <nav class="hdr-nav" aria-label="Equal size navigation">
+        <button class="v1c-btn active" style="--c:#6C5CE7"><span class="ico">▦</span><span>Dashboard</span></button>
+        <button class="v1c-btn" style="--c:#159B62"><span class="ico">⬇</span><span>Received</span></button>
+        <button class="v1c-btn" style="--c:#2563EB"><span class="ico">⬆</span><span>Issued</span></button>
+        <button class="v1c-btn" style="--c:#0891B2"><span class="ico">⇢</span><span>Forwarded</span></button>
+        <button class="v1c-btn" style="--c:#D97706"><span class="ico">🔁</span><span>Replacement</span></button>
+        <button class="v1c-btn" style="--c:#DC2626"><span class="ico">!</span><span>Bounced / Return</span></button>
+        <button class="v1c-btn" style="--c:#4F46E5"><span class="ico">▤</span><span>Reports</span></button>
+        <button class="v1c-btn" style="--c:#475569"><span class="ico">⚙</span><span>Bank Settings</span></button>
+      </nav>
+      <div class="hdr-actions">
+        <button type="button" class="hdr-fs">⛶ Full Screen</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Third Version: 7 Equal Buttons + Separate Square Icon-Only Settings Button -->
+  <header class="hdr v1c hdr-v3-split">
+    <div class="hdr-inner">
+      <button type="button" class="hdr-back" onclick="history.back()" title="Back" aria-label="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div class="hdr-brand">
+        <img src="WHITE-BACKGND.png" alt="Pay Kar">
+        <small>Cheque Management</small>
+      </div>
+      <nav class="hdr-nav" aria-label="Split settings navigation">
+        <button class="v1c-btn active" style="--c:#6C5CE7"><span class="ico">▦</span><span>Dashboard</span></button>
+        <button class="v1c-btn" style="--c:#159B62"><span class="ico">⬇</span><span>Received</span></button>
+        <button class="v1c-btn" style="--c:#2563EB"><span class="ico">⬆</span><span>Issued</span></button>
+        <button class="v1c-btn" style="--c:#0891B2"><span class="ico">⇢</span><span>Forwarded</span></button>
+        <button class="v1c-btn" style="--c:#D97706"><span class="ico">🔁</span><span>Replacement</span></button>
+        <button class="v1c-btn" style="--c:#DC2626"><span class="ico">!</span><span>Bounced / Return</span></button>
+        <button class="v1c-btn" style="--c:#4F46E5"><span class="ico">▤</span><span>Reports</span></button>
+      </nav>
+      <div class="hdr-actions">
+        <button type="button" class="hdr-fs">⛶ Full Screen</button>
+        <button type="button" class="hdr-settings-sq" title="Bank Settings" aria-label="Bank Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fourth Version: First Version Buttons + Separate Square Settings Button -->
+  <header class="hdr v1c hdr-v4-split">
+    <div class="hdr-inner">
+      <button type="button" class="hdr-back" onclick="history.back()" title="Back" aria-label="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div class="hdr-brand">
+        <img src="WHITE-BACKGND.png" alt="Pay Kar">
+        <small>Cheque Management</small>
+      </div>
+      <nav class="hdr-nav" aria-label="Compact split settings navigation">
+        <button class="v1c-btn active" style="--c:#6C5CE7"><span class="ico">▦</span><span>Dashboard</span></button>
+        <button class="v1c-btn" style="--c:#159B62"><span class="ico">⬇</span><span>Received</span></button>
+        <button class="v1c-btn" style="--c:#2563EB"><span class="ico">⬆</span><span>Issued</span></button>
+        <button class="v1c-btn" style="--c:#0891B2"><span class="ico">⇢</span><span>Forwarded</span></button>
+        <button class="v1c-btn" style="--c:#D97706"><span class="ico">🔁</span><span>Replacement</span></button>
+        <button class="v1c-btn" style="--c:#DC2626"><span class="ico">!</span><span>Bounced / Return</span></button>
+        <button class="v1c-btn" style="--c:#4F46E5"><span class="ico">▤</span><span>Reports</span></button>
+      </nav>
+      <div class="hdr-actions">
+        <button type="button" class="hdr-fs">⛶ Full Screen</button>
+        <button type="button" class="hdr-settings-sq" title="Bank Settings" aria-label="Bank Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    let audioCtx = null;
+    function playClick() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.exponentialRampToValueAtTime(75, now + 0.03);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.035);
+      } catch (_) { }
+    }
+
+    document.querySelectorAll(".hdr").forEach((hdr) => {
+      hdr.addEventListener("click", (e) => {
+        const btn = e.target.closest(".hdr-nav button, .hdr-settings-sq");
+        if (!btn) return;
+        playClick();
+        hdr.querySelectorAll(".hdr-nav button, .hdr-settings-sq").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+      });
+    });
+
+    document.querySelectorAll(".hdr-fs").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => { });
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

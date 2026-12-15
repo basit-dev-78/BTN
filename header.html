@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay Kar | Header</title>
+  <link rel="stylesheet" href="header.css">
+</head>
+
+<body>
+  <header class="office-hdr office-v2">
+    <div class="office-left">
+      <button type="button" class="office-back" onclick="history.back()" title="Back" aria-label="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div class="office-brand">
+        <img src="WHITE-BACKGND.png" alt="Pay Kar">
+        <small>Cheque Management</small>
+      </div>
+      <nav class="office-tabs" aria-label="Main navigation">
+        <button class="office-tab active" data-view="dashboard">Dashboard</button>
+        <button class="office-tab" data-view="received">Received</button>
+        <button class="office-tab" data-view="issued">Issued</button>
+        <button class="office-tab" data-view="forwarded">Forwarded</button>
+        <button class="office-tab" data-view="replacement">Replacement</button>
+        <button class="office-tab" data-view="bounced">Bounced / Return</button>
+        <button class="office-tab" data-view="reports">Reports</button>
+      </nav>
+    </div>
+
+    <div class="office-right">
+      <button type="button" class="office-icon-btn office-fs-btn" title="Toggle Full Screen (F11)">⛶ Full Screen</button>
+      <button type="button" class="office-icon-btn sq" data-view="settings" title="Bank Settings"
+        aria-label="Bank Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <script src="header.js"></script>
+</body>
+
+</html>

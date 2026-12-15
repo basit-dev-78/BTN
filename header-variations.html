@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay Kar | 3 Header Variations</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 0 60px;
+      font-family: "Segoe UI", Arial, "Noto Sans", sans-serif;
+      font-size: 15px;
+      color: #24233A;
+      background: #f2f4f9;
+    }
+
+    .showcase-wrap {
+      width: 100%;
+      display: grid;
+      gap: 34px;
+    }
+
+    .variant-block {
+      display: grid;
+      gap: 10px;
+    }
+
+    .variant-label {
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .variant-label strong {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1f2235;
+      letter-spacing: 0.2px;
+    }
+
+    .variant-label span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7088;
+    }
+
+    /* Shared header shell (Pure White) */
+    .hdr {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      border-top: 1px solid #e8eaf2;
+      border-bottom: 1px solid #e2e5ef;
+      box-shadow: 0 4px 18px rgba(24, 26, 48, 0.05);
+    }
+
+    .hdr-inner {
+      width: 100%;
+      min-height: 68px;
+      padding: 8px 64px 8px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hdr-close {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 46px;
+      height: 32px;
+      border: 0;
+      padding: 0;
+      background: #e81123;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      z-index: 5;
+    }
+
+    .hdr-close:hover {
+      background: #c50f1f;
+    }
+
+    .hdr-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+      padding: 2px 18px 2px 0;
+      border-right: 1px solid #e6e8f0;
+    }
+
+    .hdr-brand img {
+      height: 32px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .hdr-brand small {
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #6f7289;
+    }
+
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      padding-left: 16px;
+      border-left: 1px solid #e6e8f0;
+    }
+
+    .hdr-fs {
+      background: #f8f9fc;
+      border: 1px solid #dfe2ee;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #3f4258;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .hdr-fs:hover {
+      background: #eef1f8;
+      border-color: #cfd4e6;
+    }
+
+    .hdr-user {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #fff3e3 0%, #ffe0bc 100%);
+      border: 1.5px solid #f4c794;
+      color: #9a520a;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .hdr-nav {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: safe center;
+      overflow-x: auto;
+    }
+
+    .hdr-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* =========================================================
+       VARIATION 1: Tactile 3D Color Push Buttons
+       ========================================================= */
+    .v1 .hdr-nav {
+      gap: 8px;
+      padding: 4px;
+    }
+
+    .v1-btn {
+      position: relative;
+      flex: 0 0 auto;
+      min-width: 82px;
+      height: 48px;
+      border: 0;
+      border-radius: 12px;
+      padding: 6px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #ffffff;
+      cursor: pointer;
+      background: var(--c, #6C5CE7);
+      box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.42),
+        inset -2px -3px 6px rgba(0, 0, 0, 0.2),
+        0 2px 6px rgba(20, 20, 40, 0.15);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .v1-btn:hover {
+      transform: translateY(-1.5px);
+      filter: brightness(1.06);
+      box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.48),
+        inset -2px -3px 6px rgba(0, 0, 0, 0.18),
+        0 5px 12px rgba(20, 20, 40, 0.2);
+    }
+
+    .v1-btn.active {
+      transform: translateY(1px) scale(0.97);
+      box-shadow:
+        0 0 0 2.5px #ffffff,
+        0 0 0 4.5px #24233a,
+        inset 2px 3px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    .v1-btn .ico {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       VARIATION 2: Clean Enterprise Underline Tabs
+       ========================================================= */
+    .v2 .hdr-inner {
+      min-height: 64px;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .v2 .hdr-nav {
+      gap: 4px;
+      height: 64px;
+      align-items: stretch;
+    }
+
+    .v2-btn {
+      position: relative;
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #5a5d76;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .v2-btn .ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      background: #f3f5fa;
+      color: var(--c, #6C5CE7);
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .v2-btn:hover {
+      color: #1f2235;
+      background: #f8f9fc;
+    }
+
+    .v2-btn.active {
+      color: #1a1b2e;
+    }
+
+    .v2-btn.active .ico {
+      background: var(--c, #6C5CE7);
+      color: #ffffff;
+    }
+
+    .v2-btn::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--c, #6C5CE7);
+      transform: scaleX(0);
+      transition: transform 0.22s ease;
+    }
+
+    .v2-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    /* =========================================================
+       VARIATION 3: Soft Capsule Dock (Modern SaaS)
+       ========================================================= */
+    .v3 .hdr-nav {
+      flex: 0 1 auto;
+      background: #f3f5fa;
+      border: 1px solid #e6e9f2;
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .v3-btn {
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      padding: 8px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #595d75;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .v3-btn .ico {
+      font-size: 13.5px;
+      line-height: 1;
+    }
+
+    .v3-btn:hover {
+      color: #1e2033;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .v3-btn.active {
+      background: #ffffff;
+      color: var(--c, #6C5CE7);
+      box-shadow: 0 2px 8px rgba(24, 26, 48, 0.08), inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+    }
+
+    .v3 .hdr-fs {
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .v3 .hdr-user {
+      border-radius: 11px;
+      background: linear-gradient(135deg, #6C5CE7, #4F46E5);
+      border: 0;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(108, 92, 231, 0.28);
+    }
+
+    /* =========================================================
+       VARIATION 4: Soft Tinted Icon Cards
+       ========================================================= */
+    .v4 .hdr-nav {
+      gap: 8px;
+      padding: 6px 4px;
+    }
+
+    .v4-btn {
+      flex: 0 0 auto;
+      min-width: 84px;
+      border: 1px solid #eceef6;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #4f526a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .v4-btn .ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      color: var(--c, #6C5CE7);
+      background: color-mix(in srgb, var(--c, #6C5CE7) 12%, #ffffff);
+      transition: all 0.2s ease;
+    }
+
+    .v4-btn:hover {
+      border-color: color-mix(in srgb, var(--c, #6C5CE7) 40%, #ffffff);
+      background: color-mix(in srgb, var(--c, #6C5CE7) 5%, #ffffff);
+      transform: translateY(-1px);
+      color: #1f2235;
+    }
+
+    .v4-btn.active {
+      border-color: var(--c, #6C5CE7);
+      background: color-mix(in srgb, var(--c, #6C5CE7) 9%, #ffffff);
+      color: #18192b;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--c, #6C5CE7) 18%, transparent);
+    }
+
+    .v4-btn.active .ico {
+      background: var(--c, #6C5CE7);
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       VARIATION 5: Two-Tier Executive Command Header
+       ========================================================= */
+    .v5 .hdr-top-strip {
+      width: 100%;
+      padding: 8px 64px 8px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eef0f6;
+    }
+
+    .v5 .hdr-brand {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      border-right: 0;
+      padding: 0;
+    }
+
+    .v5 .hdr-brand small {
+      margin-top: 0;
+      padding-left: 12px;
+      border-left: 1px solid #e4e6f0;
+    }
+
+    .v5 .hdr-actions {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .v5-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #159B62;
+      background: #e9f8f1;
+      border: 1px solid #cdeedd;
+      border-radius: 999px;
+      padding: 5px 11px;
+    }
+
+    .v5-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #159B62;
+    }
+
+    .v5 .hdr-nav {
+      padding: 8px 22px;
+      gap: 8px;
+      justify-content: safe center;
+      background: #ffffff;
+    }
+
+    .v5-btn {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      padding: 7px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #53576f;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .v5-btn:hover {
+      background: #f4f6fb;
+      color: #1f2235;
+    }
+
+    .v5-btn.active {
+      background: #1f2235;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(31, 34, 53, 0.2);
+    }
+
+    /* =========================================================
+       VARIATION 6: Minimalist Color-Dot Outline Pills
+       ========================================================= */
+    .v6 .hdr-nav {
+      gap: 7px;
+      padding: 4px;
+    }
+
+    .v6-btn {
+      flex: 0 0 auto;
+      border: 1px solid #e4e7f0;
+      border-radius: 999px;
+      background: #ffffff;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #464962;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .v6-btn .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--c, #6C5CE7);
+      flex-shrink: 0;
+    }
+
+    .v6-btn:hover {
+      border-color: color-mix(in srgb, var(--c, #6C5CE7) 55%, #ffffff);
+      background: color-mix(in srgb, var(--c, #6C5CE7) 6%, #ffffff);
+      color: #1b1d30;
+    }
+
+    .v6-btn.active {
+      border-color: var(--c, #6C5CE7);
+      background: var(--c, #6C5CE7);
+      color: #ffffff;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--c, #6C5CE7) 30%, transparent);
+    }
+
+    .v6-btn.active .dot {
+      background: #ffffff;
+    }
+
+    @media (max-width: 960px) {
+      .hdr-inner {
+        flex-wrap: wrap;
+        padding: 10px 56px 10px 14px;
+        gap: 10px;
+      }
+
+      .hdr-brand {
+        border-right: 0;
+        padding-right: 0;
+      }
+
+      .hdr-actions {
+        border-left: 0;
+        padding-left: 0;
+      }
+
+      .hdr-nav {
+        order: 3;
+        flex: 1 0 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="showcase-wrap">
+
+    <!-- VARIATION 1 -->
+    <section class="variant-block">
+      <div class="variant-label">
+        <strong>Variation 1 — Tactile 3D Color Push Bar</strong>
+        <span>Bold color-coded 3D buttons with active ring on pure white</span>
+      </div>
+      <header class="hdr v1">
+        <div class="hdr-inner">
+          <div class="hdr-brand">
+            <img src="WHITE-BACKGND.png" alt="Pay Kar">
+            <small>Cheque Management</small>
+          </div>
+          <nav class="hdr-nav" aria-label="Variation 1 navigation">
+            <button class="v1-btn active" style="--c:#6C5CE7"><span class="ico">▦</span><span>Dashboard</span></button>
+            <button class="v1-btn" style="--c:#159B62"><span class="ico">⬇</span><span>Received</span></button>
+            <button class="v1-btn" style="--c:#2563EB"><span class="ico">⬆</span><span>Issued</span></button>
+            <button class="v1-btn" style="--c:#0891B2"><span class="ico">⇢</span><span>Forwarded</span></button>
+            <button class="v1-btn" style="--c:#D97706"><span class="ico">🔁</span><span>Replacement</span></button>
+            <button class="v1-btn" style="--c:#DC2626"><span class="ico">!</span><span>Bounced / Return</span></button>
+            <button class="v1-btn" style="--c:#4F46E5"><span class="ico">▤</span><span>Reports</span></button>
+            <button class="v1-btn" style="--c:#475569"><span class="ico">⚙</span><span>Bank Settings</span></button>
+          </nav>
+          <div class="hdr-actions">
+            <button type="button" class="hdr-fs">⛶ Full Screen</button>
+            <div class="hdr-user">A</div>
+          </div>
+        </div>
+        <button type="button" class="hdr-close" aria-label="Close" title="Exit Full Screen / Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+    </section>
+
+    <!-- VARIATION 2 -->
+    <section class="variant-block">
+      <div class="variant-label">
+        <strong>Variation 2 — Enterprise Underline Tabs</strong>
+        <span>Clean fintech/banking style with tinted icon badges & bottom indicator</span>
+      </div>
+      <header class="hdr v2">
+        <div class="hdr-inner">
+          <div class="hdr-brand">
+            <img src="WHITE-BACKGND.png" alt="Pay Kar">
+            <small>Cheque Management</small>
+          </div>
+          <nav class="hdr-nav" aria-label="Variation 2 navigation">
+            <button class="v2-btn active" style="--c:#6C5CE7"><span class="ico">▦</span><span>Dashboard</span></button>
+            <button class="v2-btn" style="--c:#159B62"><span class="ico">⬇</span><span>Received</span></button>
+            <button class="v2-btn" style="--c:#2563EB"><span class="ico">⬆</span><span>Issued</span></button>
+            <button class="v2-btn" style="--c:#0891B2"><span class="ico">⇢</span><span>Forwarded</span></button>
+            <button class="v2-btn" style="--c:#D97706"><span class="ico">🔁</span><span>Replacement</span></button>
+            <button class="v2-btn" style="--c:#DC2626"><span class="ico">!</span><span>Bounced / Return</span></button>
+            <button class="v2-btn" style="--c:#4F46E5"><span class="ico">▤</span><span>Reports</span></button>
+            <button class="v2-btn" style="--c:#475569"><span class="ico">⚙</span><span>Bank Settings</span></button>
+          </nav>
+          <div class="hdr-actions">
+            <button type="button" class="hdr-fs">⛶ Full Screen</button>
+            <div class="hdr-user">A</div>
+          </div>
+        </div>
+        <button type="button" class="hdr-close" aria-label="Close" title="Exit Full Screen / Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+    </section>
+
+    <!-- VARIATION 3 -->
+    <section class="variant-block">
+      <div class="variant-label">
+        <strong>Variation 3 — Soft Capsule Dock</strong>
+        <span>Modern SaaS segmented pill dock with elevated active tab</span>
+      </div>
+      <header class="hdr v3">
+        <div class="hdr-inner">
+          <div class="hdr-brand">
+            <img src="WHITE-BACKGND.png" alt="Pay Kar">
+            <small>Cheque Management</small>
+          </div>
+          <nav class="hdr-nav" aria-label="Variation 3 navigation">
+            <button class="v3-btn active" style="--c:#6C5CE7"><span class="ico">▦</span><span>Dashboard</span></button>
+            <button class="v3-btn" style="--c:#159B62"><span class="ico">⬇</span><span>Received</span></button>
+            <button class="v3-btn" style="--c:#2563EB"><span class="ico">⬆</span><span>Issued</span></button>
+            <button class="v3-btn" style="--c:#0891B2"><span class="ico">⇢</span><span>Forwarded</span></button>
+            <button class="v3-btn" style="--c:#D97706"><span class="ico">🔁</span><span>Replacement</span></button>
+            <button class="v3-btn" style="--c:#DC2626"><span class="ico">!</span><span>Bounced / Return</span></button>
+            <button class="v3-btn" style="--c:#4F46E5"><span class="ico">▤</span><span>Reports</span></button>
+            <button class="v3-btn" style="--c:#475569"><span class="ico">⚙</span><span>Bank Settings</span></button>
+          </nav>
+          <div class="hdr-actions">
+            <button type="button" class="hdr-fs">⛶ Full Screen</button>
+            <div class="hdr-user">A</div>
+          </div>
+        </div>
+        <button type="button" class="hdr-close" aria-label="Close" title="Exit Full Screen / Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+    </section>
+
+    <!-- VARIATION 4 -->
+    <section class="variant-block">
+      <div class="variant-label">
+        <strong>Variation 4 — Soft Tinted Icon Cards</strong>
+        <span>Clean white cards with pastel icon badges and colored active border</span>
+      </div>
+      <header class="hdr v4">
+        <div class="hdr-inner">
+          <div class="hdr-brand">
+            <img src="WHITE-BACKGND.png" alt="Pay Kar">
+            <small>Cheque Management</small>
+          </div>
+          <nav class="hdr-nav" aria-label="Variation 4 navigation">
+            <button class="v4-btn active" style="--c:#6C5CE7"><span class="ico">▦</span><span>Dashboard</span></button>
+            <button class="v4-btn" style="--c:#159B62"><span class="ico">⬇</span><span>Received</span></button>
+            <button class="v4-btn" style="--c:#2563EB"><span class="ico">⬆</span><span>Issued</span></button>
+            <button class="v4-btn" style="--c:#0891B2"><span class="ico">⇢</span><span>Forwarded</span></button>
+            <button class="v4-btn" style="--c:#D97706"><span class="ico">🔁</span><span>Replacement</span></button>
+            <button class="v4-btn" style="--c:#DC2626"><span class="ico">!</span><span>Bounced / Return</span></button>
+            <button class="v4-btn" style="--c:#4F46E5"><span class="ico">▤</span><span>Reports</span></button>
+            <button class="v4-btn" style="--c:#475569"><span class="ico">⚙</span><span>Bank Settings</span></button>
+          </nav>
+          <div class="hdr-actions">
+            <button type="button" class="hdr-fs">⛶ Full Screen</button>
+            <div class="hdr-user">A</div>
+          </div>
+        </div>
+        <button type="button" class="hdr-close" aria-label="Close" title="Exit Full Screen / Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+    </section>
+
+    <!-- VARIATION 5 -->
+    <section class="variant-block">
+      <div class="variant-label">
+        <strong>Variation 5 — Two-Tier Executive Command Header</strong>
+        <span>Corporate top utility bar + clean horizontal navigation row</span>
+      </div>
+      <header class="hdr v5">
+        <div class="hdr-top-strip">
+          <div class="hdr-brand">
+            <img src="WHITE-BACKGND.png" alt="Pay Kar">
+            <small>Cheque Management</small>
+          </div>
+          <div class="hdr-actions">
+            <span class="v5-status">System Ready</span>
+            <button type="button" class="hdr-fs">⛶ Full Screen</button>
+            <div class="hdr-user">A</div>
+          </div>
+        </div>
+        <nav class="hdr-nav" aria-label="Variation 5 navigation">
+          <button class="v5-btn active"><span class="ico">▦</span><span>Dashboard</span></button>
+          <button class="v5-btn"><span class="ico">⬇</span><span>Received</span></button>
+          <button class="v5-btn"><span class="ico">⬆</span><span>Issued</span></button>
+          <button class="v5-btn"><span class="ico">⇢</span><span>Forwarded</span></button>
+          <button class="v5-btn"><span class="ico">🔁</span><span>Replacement</span></button>
+          <button class="v5-btn"><span class="ico">!</span><span>Bounced / Return</span></button>
+          <button class="v5-btn"><span class="ico">▤</span><span>Reports</span></button>
+          <button class="v5-btn"><span class="ico">⚙</span><span>Bank Settings</span></button>
+        </nav>
+        <button type="button" class="hdr-close" aria-label="Close" title="Exit Full Screen / Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+    </section>
+
+    <!-- VARIATION 6 -->
+    <section class="variant-block">
+      <div class="variant-label">
+        <strong>Variation 6 — Minimalist Color-Dot Outline Pills</strong>
+        <span>Crisp white pills with color indicators and solid active fill</span>
+      </div>
+      <header class="hdr v6">
+        <div class="hdr-inner">
+          <div class="hdr-brand">
+            <img src="WHITE-BACKGND.png" alt="Pay Kar">
+            <small>Cheque Management</small>
+          </div>
+          <nav class="hdr-nav" aria-label="Variation 6 navigation">
+            <button class="v6-btn active" style="--c:#6C5CE7"><span class="dot"></span><span>Dashboard</span></button>
+            <button class="v6-btn" style="--c:#159B62"><span class="dot"></span><span>Received</span></button>
+            <button class="v6-btn" style="--c:#2563EB"><span class="dot"></span><span>Issued</span></button>
+            <button class="v6-btn" style="--c:#0891B2"><span class="dot"></span><span>Forwarded</span></button>
+            <button class="v6-btn" style="--c:#D97706"><span class="dot"></span><span>Replacement</span></button>
+            <button class="v6-btn" style="--c:#DC2626"><span class="dot"></span><span>Bounced / Return</span></button>
+            <button class="v6-btn" style="--c:#4F46E5"><span class="dot"></span><span>Reports</span></button>
+            <button class="v6-btn" style="--c:#475569"><span class="dot"></span><span>Bank Settings</span></button>
+          </nav>
+          <div class="hdr-actions">
+            <button type="button" class="hdr-fs">⛶ Full Screen</button>
+            <div class="hdr-user">A</div>
+          </div>
+        </div>
+        <button type="button" class="hdr-close" aria-label="Close" title="Exit Full Screen / Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+    </section>
+
+  </div>
+
+  <script>
+    document.querySelectorAll(".hdr-nav").forEach((nav) => {
+      nav.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        nav.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    document.querySelectorAll(".hdr-fs").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+    });
+
+    document.querySelectorAll(".hdr-close").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (document.fullscreenElement) document.exitFullscreen?.();
+      });
+    });
+  </script>
+</body>
+
+</html>
